@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HomeJackpot — Real Estate. Reimagined.</title>
+<style>
+/* ============================================================
+   BRAND CONFIG — swap these tokens to rebrand the entire site
+   ============================================================ */
+:root{
+  /* Core brand palette */
+  --navy-950:#060D1A;
+  --navy-900:#0A1628;
+  --navy-800:#10203A;
+  --navy-700:#182C4E;
+  --navy-600:#23406E;
+  --gold:#C6A15B;
+  --gold-bright:#E0BE7E;
+  --gold-deep:#A98741;
+  --gold-tint:#F4EAD5;
+  /* Light surfaces & ink */
+  --cream:#FAF7F1;
+  --paper:#FFFFFF;
+  --sand:#F1ECE2;
+  --ink:#101828;
+  --ink-2:#475467;
+  --ink-3:#8A94A6;
+  --line:#E6E1D6;
+  --line-2:#EEEAE0;
+  /* Status */
+  --good:#0F8A4C;
+  --good-bg:#E7F6EE;
+  --warn:#B7791F;
+  --warn-bg:#FCF3E3;
+  --crit:#C0392B;
+  --crit-bg:#FCEAE7;
+  --info:#1C5CAB;
+  --info-bg:#E9F1FB;
+  /* Chart single-hue (magnitude) */
+  --chart-1:#1C5CAB;
+  --chart-1-soft:#9EC5F4;
+  --chart-grid:#E7E4DC;
+  /* Type */
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* Geometry */
+  --rad:14px;
+  --rad-lg:22px;
+  --rad-sm:9px;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 8px 28px rgba(16,24,40,.07);
+  --shadow-lg:0 4px 12px rgba(16,24,40,.08),0 24px 60px rgba(16,24,40,.16);
+  --wrap:1240px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:1rem;color:var(--ink)}
+::selection{background:var(--gold-tint)}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:600;line-height:1.15;letter-spacing:-.01em}
+
+/* ---------- utilities ---------- */
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.grid{display:grid;gap:24px}
+.flex{display:flex;align-items:center;gap:12px}
+.between{justify-content:space-between}
+.muted{color:var(--ink-2)}
+.tiny{font-size:.78rem;color:var(--ink-3)}
+.gold{color:var(--gold-deep)}
+.center{text-align:center}
+.mt1{margin-top:8px}.mt2{margin-top:16px}.mt3{margin-top:28px}.mt4{margin-top:48px}
+.mb2{margin-bottom:16px}.mb3{margin-bottom:28px}
+.hide{display:none!important}
+.tabular{font-variant-numeric:tabular-nums}
+
+/* ---------- eyebrow / headings ---------- */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-deep)}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--gold)}
+.h-xl{font-size:clamp(2.4rem,5.4vw,4.3rem)}
+.h-lg{font-size:clamp(1.9rem,3.6vw,2.9rem)}
+.h-md{font-size:clamp(1.4rem,2.4vw,1.9rem)}
+.lede{font-size:1.13rem;color:var(--ink-2);max-width:640px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 26px;border-radius:999px;font-weight:600;font-size:.95rem;transition:.22s;white-space:nowrap;border:1.5px solid transparent}
+.btn-gold{background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:var(--navy-900);box-shadow:0 6px 20px rgba(198,161,91,.35)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(198,161,91,.5)}
+.btn-navy{background:var(--navy-900);color:#fff}
+.btn-navy:hover{background:var(--navy-700);transform:translateY(-2px)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:var(--paper)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-deep)}
+.btn-ghost-light{border-color:rgba(255,255,255,.35);color:#fff}
+.btn-ghost-light:hover{border-color:var(--gold-bright);color:var(--gold-bright)}
+.btn-sm{padding:8px 16px;font-size:.85rem}
+.btn-lg{padding:16px 34px;font-size:1.02rem}
+.btn-block{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:200;background:rgba(250,247,241,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-2);transition:.3s}
+header.on-dark{background:rgba(6,13,26,.72);border-bottom-color:rgba(255,255,255,.08);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.35rem;font-weight:700;letter-spacing:.01em}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--navy-800),var(--navy-950));display:grid;place-items:center;color:var(--gold-bright);font-size:1rem;box-shadow:inset 0 0 0 1.5px rgba(224,190,126,.5)}
+.nav-links{display:flex;gap:4px;font-size:.92rem;font-weight:500}
+.nav-links a{padding:8px 13px;border-radius:8px;transition:.18s;opacity:.85}
+.nav-links a:hover,.nav-links a.active{opacity:1;color:var(--gold-deep);background:rgba(198,161,91,.09)}
+header.on-dark .nav-links a:hover,header.on-dark .nav-links a.active{color:var(--gold-bright);background:rgba(224,190,126,.1)}
+.nav-cta{display:flex;align-items:center;gap:10px}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:10px}
+.hamburger span{width:22px;height:2px;background:currentColor;border-radius:2px;transition:.25s}
+.mobile-menu{display:none;position:fixed;inset:72px 0 0 0;background:var(--cream);z-index:190;padding:28px;overflow:auto}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:15px 6px;font-size:1.15rem;font-weight:600;border-bottom:1px solid var(--line-2)}
+.avatar-chip{display:flex;align-items:center;gap:9px;padding:5px 14px 5px 6px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-weight:600;font-size:.88rem;transition:.2s}
+.avatar-chip:hover{border-color:var(--gold)}
+.avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:#fff;display:grid;place-items:center;font-weight:700;font-size:.8rem}
+.bell{position:relative;padding:9px;border-radius:50%;transition:.2s;font-size:1.05rem}
+.bell:hover{background:rgba(198,161,91,.12)}
+.bell .dot{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--crit);border:2px solid var(--cream)}
+
+/* ---------- footer ---------- */
+footer{background:var(--navy-950);color:rgba(255,255,255,.72);margin-top:90px}
+.foot-main{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;gap:36px;padding:64px 0 44px}
+footer h4{color:#fff;font-family:var(--sans);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px}
+footer a{display:block;padding:5px 0;font-size:.92rem;transition:.18s}
+footer a:hover{color:var(--gold-bright)}
+.foot-legal{border-top:1px solid rgba(255,255,255,.1);padding:22px 0 30px;font-size:.78rem;color:rgba(255,255,255,.45);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.demo-banner{background:linear-gradient(90deg,var(--navy-800),var(--navy-600));color:#F4EAD5;text-align:center;font-size:.78rem;padding:7px 16px;letter-spacing:.04em}
+.demo-banner b{color:var(--gold-bright)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;background:var(--navy-950);color:#fff;overflow:hidden}
+.hero-art{position:absolute;inset:0;opacity:.92}
+.hero-art svg{width:100%;height:100%;object-fit:cover}
+.hero-veil{position:absolute;inset:0;background:linear-gradient(100deg,rgba(6,13,26,.93) 22%,rgba(6,13,26,.55) 58%,rgba(6,13,26,.25))}
+.hero-inner{position:relative;z-index:2;padding:120px 0 140px;max-width:760px}
+.hero h1{color:#fff;margin:22px 0 20px}
+.hero h1 em{font-style:italic;color:var(--gold-bright)}
+.hero .lede{color:rgba(255,255,255,.82)}
+.hero-badges{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;font-size:.82rem;color:rgba(255,255,255,.75)}
+.hero-badges span{display:flex;align-items:center;gap:8px}
+.hero-badges b{color:var(--gold-bright)}
+.hero-scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.55);font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;animation:bob 2.4s infinite ease-in-out;z-index:2}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+/* ---------- stats band ---------- */
+.stats-band{background:var(--navy-900);color:#fff;position:relative;z-index:3;border-top:1px solid rgba(224,190,126,.25)}
+.stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:44px 0}
+.stat .num{font-family:var(--serif);font-size:clamp(1.6rem,2.8vw,2.5rem);color:var(--gold-bright);font-variant-numeric:tabular-nums}
+.stat .lbl{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:4px}
+
+/* ---------- sections ---------- */
+section{padding:84px 0}
+.sec-head{max-width:720px;margin-bottom:44px}
+.sec-head.center{margin-left:auto;margin-right:auto}
+.sec-head h2{margin:14px 0 14px}
+
+/* ---------- property cards ---------- */
+.prop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:28px}
+.prop-card{background:var(--paper);border-radius:var(--rad-lg);overflow:hidden;box-shadow:var(--shadow);transition:.3s;cursor:pointer;border:1px solid var(--line-2);display:flex;flex-direction:column}
+.prop-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.prop-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--navy-800)}
+.prop-media svg{width:100%;height:100%;transition:transform .6s}
+.prop-card:hover .prop-media svg{transform:scale(1.05)}
+.prop-tags{position:absolute;top:14px;left:14px;display:flex;gap:8px;z-index:2}
+.tag{padding:5px 12px;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;backdrop-filter:blur(6px)}
+.tag-dark{background:rgba(6,13,26,.72);color:#fff}
+.tag-gold{background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:var(--navy-900)}
+.tag-live{background:rgba(192,57,43,.9);color:#fff;display:flex;align-items:center;gap:6px}
+.tag-live::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.fav-btn{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border-radius:50%;background:rgba(6,13,26,.5);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;font-size:1.05rem;transition:.2s}
+.fav-btn:hover{background:rgba(6,13,26,.75);transform:scale(1.1)}
+.fav-btn.faved{background:var(--gold);color:var(--navy-900)}
+.prop-body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.prop-loc{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);display:flex;align-items:center;gap:6px}
+.prop-title{font-family:var(--serif);font-size:1.28rem;font-weight:600;line-height:1.25}
+.prop-specs{display:flex;gap:14px;font-size:.85rem;color:var(--ink-2);flex-wrap:wrap}
+.prop-specs span{display:flex;align-items:center;gap:5px}
+.prop-nums{display:flex;justify-content:space-between;align-items:flex-end;margin-top:2px}
+.prop-nums .val{font-family:var(--serif);font-size:1.3rem;color:var(--navy-900)}
+.prop-nums .per{text-align:right}
+.prop-nums .per b{font-size:1.15rem;color:var(--gold-deep);font-family:var(--serif)}
+.progress{height:7px;background:var(--sand);border-radius:99px;overflow:hidden;position:relative}
+.progress i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold-deep),var(--gold-bright));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.progress.hot i{background:linear-gradient(90deg,#C0392B,#E67E22)}
+.prop-meta{display:flex;justify-content:space-between;font-size:.78rem;color:var(--ink-3)}
+.prop-meta b{color:var(--ink-2)}
+
+/* ---------- browse ---------- */
+.browse-layout{display:grid;grid-template-columns:280px 1fr;gap:34px;align-items:start}
+.filters{background:var(--paper);border:1px solid var(--line-2);border-radius:var(--rad-lg);padding:24px;position:sticky;top:92px;box-shadow:var(--shadow)}
+.filters h3{font-size:1.05rem;margin-bottom:6px}
+.f-group{padding:16px 0;border-bottom:1px solid var(--line-2)}
+.f-group:last-child{border:none}
+.f-group>label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+.f-row{display:flex;gap:8px}
+select,.input{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:.9rem;transition:.2s;appearance:auto}
+select:focus,.input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;resize:vertical;min-height:110px}
+.chip-row{display:flex;flex-wrap:wrap;gap:7px}
+.chip{padding:7px 13px;border-radius:999px;border:1.5px solid var(--line);font-size:.8rem;font-weight:600;transition:.18s;background:#fff}
+.chip:hover{border-color:var(--gold)}
+.chip.on{background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
+.range-out{font-size:.85rem;font-weight:600;color:var(--gold-deep)}
+input[type=range]{width:100%;accent-color:var(--gold-deep)}
+.browse-top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.result-count{font-size:.95rem;color:var(--ink-2)}
+.result-count b{color:var(--ink);font-family:var(--serif);font-size:1.2rem}
+
+/* ---------- property detail ---------- */
+.gallery{position:relative;border-radius:var(--rad-lg);overflow:hidden;aspect-ratio:16/8.2;background:var(--navy-900);box-shadow:var(--shadow-lg)}
+.gallery .slide{position:absolute;inset:0;opacity:0;transition:opacity .55s}
+.gallery .slide.cur{opacity:1}
+.gallery .slide svg{width:100%;height:100%}
+.g-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:rgba(6,13,26,.55);backdrop-filter:blur(6px);color:#fff;font-size:1.15rem;display:grid;place-items:center;transition:.2s;z-index:3}
+.g-nav:hover{background:var(--gold);color:var(--navy-900)}
+.g-prev{left:18px}.g-next{right:18px}
+.g-dots{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:3}
+.g-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;transition:.2s}
+.g-dots i.cur{background:var(--gold-bright);transform:scale(1.3)}
+.g-label{position:absolute;bottom:16px;left:18px;z-index:3}
+.g-actions{position:absolute;top:16px;right:16px;display:flex;gap:9px;z-index:3}
+.g-thumbs{display:flex;gap:12px;margin-top:14px;overflow-x:auto;padding-bottom:6px}
+.g-thumbs .th{flex:0 0 130px;aspect-ratio:16/10;border-radius:10px;overflow:hidden;cursor:pointer;opacity:.6;transition:.2s;border:2px solid transparent}
+.g-thumbs .th.cur{opacity:1;border-color:var(--gold)}
+.g-thumbs .th svg{width:100%;height:100%}
+.detail-layout{display:grid;grid-template-columns:1fr 400px;gap:40px;align-items:start;margin-top:36px}
+.detail-card{background:var(--paper);border:1px solid var(--line-2);border-radius:var(--rad-lg);padding:28px;box-shadow:var(--shadow)}
+.spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px}
+.spec{background:var(--cream);border-radius:12px;padding:14px 16px}
+.spec .v{font-family:var(--serif);font-size:1.25rem;color:var(--navy-900)}
+.spec .k{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.amenities{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.amenity{display:flex;align-items:center;gap:9px;font-size:.9rem;color:var(--ink-2);padding:8px 0}
+.amenity::before{content:"✓";color:var(--gold-deep);font-weight:700}
+.buy-box{position:sticky;top:92px;background:var(--navy-950);color:#fff;border-radius:var(--rad-lg);padding:28px;box-shadow:var(--shadow-lg);border:1px solid rgba(224,190,126,.28)}
+.buy-box .row{display:flex;justify-content:space-between;padding:9px 0;font-size:.92rem;border-bottom:1px dashed rgba(255,255,255,.12)}
+.buy-box .row span{color:rgba(255,255,255,.6)}
+.buy-box .row b{font-variant-numeric:tabular-nums}
+.qty-ctrl{display:flex;align-items:center;gap:0;border:1.5px solid rgba(255,255,255,.25);border-radius:12px;overflow:hidden;margin:16px 0 8px}
+.qty-ctrl button{width:52px;height:52px;font-size:1.35rem;color:#fff;transition:.15s;background:rgba(255,255,255,.06)}
+.qty-ctrl button:hover{background:var(--gold);color:var(--navy-900)}
+.qty-ctrl input{flex:1;text-align:center;background:transparent;border:none;color:#fff;font-size:1.35rem;font-family:var(--serif);height:52px}
+.qty-ctrl input:focus{outline:none}
+.qty-quick{display:flex;gap:7px;margin-bottom:14px}
+.qty-quick button{flex:1;padding:7px 0;border-radius:8px;border:1px solid rgba(255,255,255,.22);font-size:.8rem;color:rgba(255,255,255,.8);transition:.15s}
+.qty-quick button:hover{border-color:var(--gold-bright);color:var(--gold-bright)}
+.odds-pill{background:rgba(224,190,126,.13);border:1px solid rgba(224,190,126,.35);border-radius:12px;padding:13px 16px;margin:14px 0;text-align:center}
+.odds-pill b{color:var(--gold-bright);font-family:var(--serif);font-size:1.2rem}
+.odds-pill div{font-size:.75rem;color:rgba(255,255,255,.6);letter-spacing:.08em;text-transform:uppercase}
+.countdown{display:flex;gap:8px;justify-content:center;margin:6px 0 2px}
+.cd-cell{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 0;width:64px;text-align:center}
+.cd-cell b{display:block;font-family:var(--serif);font-size:1.4rem;color:var(--gold-bright);font-variant-numeric:tabular-nums}
+.cd-cell span{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+
+/* ---------- modal ---------- */
+.modal-veil{position:fixed;inset:0;background:rgba(6,13,26,.66);backdrop-filter:blur(6px);z-index:400;display:none;align-items:center;justify-content:center;padding:22px}
+.modal-veil.open{display:flex;animation:fadeIn .25s}
+.modal{background:var(--paper);border-radius:var(--rad-lg);max-width:560px;width:100%;max-height:90vh;overflow:auto;box-shadow:var(--shadow-lg);animation:slideUp .35s cubic-bezier(.2,.9,.3,1)}
+.modal.wide{max-width:860px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:22px 28px;border-bottom:1px solid var(--line-2);position:sticky;top:0;background:var(--paper);z-index:2}
+.modal-body{padding:26px 28px 30px}
+.x-btn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:1rem;transition:.2s;background:var(--cream)}
+.x-btn:hover{background:var(--sand)}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes slideUp{from{opacity:0;transform:translateY(26px)}}
+
+/* ---------- tickets ---------- */
+.ticket{background:linear-gradient(135deg,var(--navy-900),var(--navy-700));color:#fff;border-radius:14px;padding:16px 20px;position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:12px;animation:ticketIn .5s cubic-bezier(.2,.9,.3,1.2) both}
+.ticket::before{content:"";position:absolute;left:-9px;top:50%;width:18px;height:18px;border-radius:50%;background:var(--paper);transform:translateY(-50%)}
+.ticket::after{content:"";position:absolute;right:-9px;top:50%;width:18px;height:18px;border-radius:50%;background:var(--paper);transform:translateY(-50%)}
+.ticket .tid{font-family:var(--serif);font-size:1.05rem;letter-spacing:.06em;color:var(--gold-bright)}
+.ticket .tsub{font-size:.72rem;color:rgba(255,255,255,.55);letter-spacing:.1em;text-transform:uppercase}
+@keyframes ticketIn{from{opacity:0;transform:translateX(-30px) scale(.9)}}
+.confetti{position:fixed;top:-12px;z-index:900;font-size:1.1rem;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.6}}
+
+/* ---------- steps / wizard ---------- */
+.steps-bar{display:flex;gap:0;margin-bottom:34px;overflow-x:auto}
+.step-node{flex:1;min-width:96px;text-align:center;position:relative;padding-top:34px;font-size:.76rem;font-weight:600;color:var(--ink-3)}
+.step-node::before{content:attr(data-n);position:absolute;top:0;left:50%;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;background:var(--sand);color:var(--ink-3);display:grid;place-items:center;font-size:.72rem;font-weight:700;z-index:2;transition:.3s}
+.step-node::after{content:"";position:absolute;top:13px;left:calc(-50% + 13px);right:calc(50% + 13px);height:2px;background:var(--line)}
+.step-node:first-child::after{display:none}
+.step-node.done::before{background:var(--good);color:#fff;content:"✓"}
+.step-node.cur{color:var(--navy-900)}
+.step-node.cur::before{background:var(--gold);color:var(--navy-900);box-shadow:0 0 0 5px rgba(198,161,91,.22)}
+.wizard-card{background:var(--paper);border:1px solid var(--line-2);border-radius:var(--rad-lg);padding:36px;box-shadow:var(--shadow);max-width:820px;margin:0 auto}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form-grid .full{grid-column:1/-1}
+.fld label{display:block;font-size:.8rem;font-weight:600;margin-bottom:7px;color:var(--ink-2)}
+.fld .input,.fld select{padding:12px 14px}
+.upload-zone{border:2px dashed var(--line);border-radius:var(--rad);padding:44px 20px;text-align:center;color:var(--ink-3);transition:.25s;cursor:pointer}
+.upload-zone:hover{border-color:var(--gold);background:var(--gold-tint)}
+.upload-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:14px}
+.upload-thumbs .u-th{aspect-ratio:4/3;border-radius:10px;overflow:hidden;position:relative;animation:fadeIn .4s}
+.upload-thumbs .u-th svg{width:100%;height:100%}
+
+/* ---------- dashboard ---------- */
+.dash-layout{display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:start;padding:44px 0}
+.dash-nav{background:var(--paper);border:1px solid var(--line-2);border-radius:var(--rad-lg);padding:14px;position:sticky;top:92px;box-shadow:var(--shadow)}
+.dash-nav a{display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:11px;font-size:.92rem;font-weight:500;color:var(--ink-2);transition:.18s}
+.dash-nav a:hover{background:var(--cream);color:var(--ink)}
+.dash-nav a.active{background:var(--navy-900);color:#fff}
+.dash-nav .dn-sep{height:1px;background:var(--line-2);margin:10px 6px}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.kpi{background:var(--paper);border:1px solid var(--line-2);border-radius:var(--rad);padding:20px 22px;box-shadow:var(--shadow)}
+.kpi .k{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.kpi .v{font-family:var(--serif);font-size:1.75rem;color:var(--navy-900);margin-top:5px;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:.78rem;margin-top:3px}
+.kpi .d.up{color:var(--good)}.kpi .d.dn{color:var(--crit)}
+.panel{background:var(--paper);border:1px solid var(--line-2);border-radius:var(--rad-lg);padding:26px;box-shadow:var(--shadow)}
+.panel h3{font-size:1.15rem;margin-bottom:16px}
+.table{width:100%;border-collapse:collapse;font-size:.9rem}
+.table th{text-align:left;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);padding:10px 12px;border-bottom:1px solid var(--line)}
+.table td{padding:13px 12px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+.table tr:last-child td{border-bottom:none}
+.table tbody tr{transition:.15s}
+.table tbody tr:hover{background:var(--cream)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.05em}
+.pill-good{background:var(--good-bg);color:var(--good)}
+.pill-warn{background:var(--warn-bg);color:var(--warn)}
+.pill-crit{background:var(--crit-bg);color:var(--crit)}
+.pill-info{background:var(--info-bg);color:var(--info)}
+.pill-navy{background:var(--navy-900);color:var(--gold-bright)}
+
+/* ---------- charts (single-hue, direct-labeled) ---------- */
+.chart-box{position:relative}
+.chart-tip{position:absolute;pointer-events:none;background:var(--navy-950);color:#fff;font-size:.78rem;padding:8px 12px;border-radius:9px;box-shadow:var(--shadow-lg);opacity:0;transition:opacity .15s;z-index:5;white-space:nowrap}
+.chart-tip b{color:var(--gold-bright)}
+.bar-list .bl-row{display:grid;grid-template-columns:130px 1fr 60px;gap:12px;align-items:center;padding:7px 0;font-size:.85rem}
+.bar-list .bl-bar{height:10px;border-radius:99px;background:var(--sand);overflow:hidden}
+.bar-list .bl-bar i{display:block;height:100%;background:var(--chart-1);border-radius:99px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.bar-list .bl-val{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* ---------- draw center ---------- */
+.draw-stage{background:radial-gradient(1100px 500px at 50% -80px,var(--navy-700),var(--navy-950));color:#fff;border-radius:var(--rad-lg);padding:56px 30px;text-align:center;position:relative;overflow:hidden;border:1px solid rgba(224,190,126,.3)}
+.draw-reel{font-family:var(--serif);font-size:clamp(1.9rem,5.2vw,3.4rem);letter-spacing:.1em;color:var(--gold-bright);min-height:1.4em;font-variant-numeric:tabular-nums}
+.draw-reel.spinning{animation:reelGlow .5s infinite alternate}
+@keyframes reelGlow{from{text-shadow:0 0 12px rgba(224,190,126,.4)}to{text-shadow:0 0 34px rgba(224,190,126,.9)}}
+.pool-viz{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;max-width:620px;margin:26px auto 0}
+.pool-viz i{width:11px;height:11px;border-radius:3px;background:rgba(255,255,255,.14);transition:.2s}
+.pool-viz i.lit{background:var(--gold)}
+.pool-viz i.win{background:#fff;box-shadow:0 0 14px var(--gold-bright);transform:scale(1.5)}
+.audit-strip{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px;font-size:.78rem;color:rgba(255,255,255,.6)}
+.audit-strip span{display:flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 15px}
+
+/* ---------- winners ---------- */
+.winner-card{background:var(--paper);border-radius:var(--rad-lg);overflow:hidden;border:1px solid var(--line-2);box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 1fr;transition:.3s}
+.winner-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px)}
+.winner-card .w-media{position:relative;min-height:260px}
+.winner-card .w-media svg{position:absolute;inset:0;width:100%;height:100%}
+.winner-card .w-body{padding:30px}
+.w-quote{font-family:var(--serif);font-size:1.18rem;font-style:italic;line-height:1.5;color:var(--navy-800);margin:14px 0}
+.w-person{display:flex;align-items:center;gap:12px;margin-top:16px}
+.w-face{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;font-size:1rem}
+
+/* ---------- trust ---------- */
+.trust-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.trust-card{background:var(--paper);border:1px solid var(--line-2);border-radius:var(--rad-lg);padding:28px;box-shadow:var(--shadow);transition:.25s}
+.trust-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.trust-icon{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--navy-800),var(--navy-950));color:var(--gold-bright);display:grid;place-items:center;font-size:1.4rem;margin-bottom:16px}
+.badge-strip{display:flex;gap:12px;flex-wrap:wrap}
+.t-badge{display:flex;align-items:center;gap:9px;border:1.5px solid var(--line);border-radius:12px;padding:11px 17px;font-size:.82rem;font-weight:600;background:var(--paper)}
+.t-badge i{font-style:normal;font-size:1.1rem}
+
+/* ---------- FAQ ---------- */
+.faq-item{border:1px solid var(--line-2);border-radius:var(--rad);background:var(--paper);margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 24px;font-weight:600;font-size:1rem;text-align:left;transition:.2s}
+.faq-q:hover{color:var(--gold-deep)}
+.faq-q .car{transition:.3s;color:var(--gold-deep)}
+.faq-item.open .faq-q .car{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;color:var(--ink-2);font-size:.94rem}
+.faq-item.open .faq-a{max-height:400px}
+.faq-a>div{padding:0 24px 22px}
+
+/* ---------- activity feed ---------- */
+.feed{display:flex;flex-direction:column;gap:0}
+.feed-item{display:flex;gap:13px;padding:13px 4px;border-bottom:1px solid var(--line-2);font-size:.88rem;animation:feedIn .5s}
+.feed-item:last-child{border:none}
+.feed-ico{width:34px;height:34px;border-radius:50%;background:var(--gold-tint);display:grid;place-items:center;flex-shrink:0;font-size:.95rem}
+@keyframes feedIn{from{opacity:0;transform:translateY(-10px)}}
+
+/* ---------- toast ---------- */
+#toasts{position:fixed;bottom:26px;right:26px;z-index:800;display:flex;flex-direction:column;gap:10px}
+.toast{background:var(--navy-950);color:#fff;padding:15px 22px;border-radius:13px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:11px;font-size:.9rem;animation:toastIn .35s cubic-bezier(.2,.9,.3,1.2);border-left:3px solid var(--gold);max-width:380px}
+@keyframes toastIn{from{opacity:0;transform:translateX(60px)}}
+.toast.out{animation:toastOut .3s forwards}
+@keyframes toastOut{to{opacity:0;transform:translateX(60px)}}
+
+/* ---------- compare drawer ---------- */
+.compare-bar{position:fixed;bottom:0;left:0;right:0;background:var(--navy-950);color:#fff;z-index:300;padding:14px 0;transform:translateY(110%);transition:.35s;box-shadow:0 -10px 40px rgba(6,13,26,.4)}
+.compare-bar.open{transform:none}
+.compare-items{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.cmp-chip{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 8px 7px 15px;font-size:.83rem}
+.cmp-chip button{opacity:.6;font-size:.9rem}
+.cmp-chip button:hover{opacity:1;color:var(--gold-bright)}
+
+/* ---------- auth ---------- */
+.auth-wrap{min-height:calc(100vh - 72px);display:grid;grid-template-columns:1fr 1fr}
+.auth-art{background:var(--navy-950);position:relative;overflow:hidden;display:flex;align-items:flex-end;color:#fff}
+.auth-art svg{position:absolute;inset:0;width:100%;height:100%}
+.auth-art .aa-txt{position:relative;z-index:2;padding:52px;background:linear-gradient(transparent,rgba(6,13,26,.9))}
+.auth-form{display:flex;align-items:center;justify-content:center;padding:56px 28px}
+.auth-form>div{width:100%;max-width:420px}
+.divider{display:flex;align-items:center;gap:14px;color:var(--ink-3);font-size:.8rem;margin:20px 0}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* ---------- notif dropdown ---------- */
+.dropdown{position:absolute;top:60px;right:0;width:360px;background:var(--paper);border:1px solid var(--line-2);border-radius:var(--rad);box-shadow:var(--shadow-lg);z-index:250;overflow:hidden;animation:slideUp .25s}
+.dropdown .dd-head{padding:15px 20px;border-bottom:1px solid var(--line-2);font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.dropdown .dd-item{padding:14px 20px;border-bottom:1px solid var(--line-2);font-size:.86rem;display:flex;gap:11px;transition:.15s}
+.dropdown .dd-item:hover{background:var(--cream)}
+.dropdown .dd-item.unread{background:var(--gold-tint)}
+
+/* ---------- misc ---------- */
+.map-box{position:relative;border-radius:var(--rad-lg);overflow:hidden;border:1px solid var(--line-2);background:#EAF0F4}
+.map-pin{position:absolute;transform:translate(-50%,-100%);cursor:pointer;transition:.2s;z-index:2}
+.map-pin:hover{transform:translate(-50%,-100%) scale(1.18);z-index:5}
+.map-pin .pin-tag{background:var(--navy-950);color:var(--gold-bright);font-size:.72rem;font-weight:700;padding:5px 10px;border-radius:999px;box-shadow:var(--shadow);white-space:nowrap}
+.map-pin .pin-tag::after{content:"";position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--navy-950);border-bottom:none}
+.reveal{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.8,.2,1)}
+.reveal.vis{opacity:1;transform:none}
+.marquee{overflow:hidden;white-space:nowrap;position:relative}
+.marquee-track{display:inline-flex;gap:44px;animation:marquee 32s linear infinite;padding-right:44px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.phone-mock{width:250px;border-radius:36px;border:9px solid var(--navy-950);background:var(--cream);overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:9/18.6}
+.tier-card{border:1.5px solid var(--line);border-radius:var(--rad-lg);padding:26px;background:var(--paper);text-align:center;transition:.25s;position:relative}
+.tier-card.hot{border-color:var(--gold);box-shadow:0 12px 40px rgba(198,161,91,.25)}
+.tier-card:hover{transform:translateY(-5px)}
+.empty-state{text-align:center;padding:54px 20px;color:var(--ink-3)}
+.empty-state .es-ico{font-size:2.6rem;margin-bottom:12px}
+
+/* ---------- responsive ---------- */
+@media(max-width:1040px){
+  .browse-layout,.detail-layout,.dash-layout{grid-template-columns:1fr}
+  .filters,.buy-box,.dash-nav{position:static}
+  .dash-nav{display:flex;flex-wrap:wrap;gap:4px}
+  .dash-nav .dn-sep{display:none}
+  .foot-main{grid-template-columns:1fr 1fr}
+  .auth-wrap{grid-template-columns:1fr}
+  .auth-art{display:none}
+  .winner-card{grid-template-columns:1fr}
+}
+@media(max-width:820px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:26px}
+  .stats-grid .stat:last-child{grid-column:1/-1}
+  section{padding:56px 0}
+  .form-grid{grid-template-columns:1fr}
+  .hero-inner{padding:88px 0 110px}
+  .wrap{padding:0 18px}
+  .prop-grid{grid-template-columns:1fr}
+  .gallery{aspect-ratio:16/11}
+  .wizard-card{padding:24px}
+  .nav-cta .btn{display:none}
+  #toasts{left:18px;right:18px}
+  .toast{max-width:none}
+}
+</style>
+</head>
+<body>
+<div class="demo-banner">⚠ <b>Interactive prototype</b> — all properties, users, transactions & drawings are simulated. No real payments, gambling, or property transfers occur.</div>
+<header id="siteHeader">
+  <div class="wrap nav">
+    <a href="#/" class="logo" id="logoEl"><span class="logo-mark" id="logoMark">◆</span><span id="brandName">HomeJackpot</span></a>
+    <nav class="nav-links" id="navLinks"></nav>
+    <div class="nav-cta" id="navCta"></div>
+    <button class="hamburger" id="hamBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu"></div>
+<main id="app"></main>
+<footer id="siteFooter"></footer>
+<div class="compare-bar" id="compareBar"></div>
+<div class="modal-veil" id="modalVeil"><div class="modal" id="modalBox"></div></div>
+<div id="toasts"></div>
+<script>
+/* ================= BRAND CONFIG (swap to rebrand) ================= */
+const BRAND={name:'HomeJackpot',mark:'◆',tagline:'Real Estate. Reimagined.',legal:'HomeJackpot Inc.',domain:'homejackpot.demo'};
+
+/* ================= helpers ================= */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=(n,d=0)=>'$'+Number(n).toLocaleString('en-US',{maximumFractionDigits:d});
+const num=n=>Number(n).toLocaleString('en-US');
+const rng=seed=>{let s=seed%2147483647;if(s<=0)s+=2147483646;return()=>((s=s*16807%2147483647)-1)/2147483646};
+const pad=n=>String(n).padStart(2,'0');
+const NOW=new Date(2026,6,2);
+function daysUntil(d){return Math.max(0,Math.ceil((new Date(d)-NOW)/864e5))}
+function fmtDate(d){return new Date(d).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}
+function odds(t,max){if(!t)return'—';const o=Math.round(max/t);return'1 in '+num(o)}
+let _uid=0;const uid=()=>'g'+(++_uid);
+
+/* ================= SVG property art generator ================= */
+function art(p,variant='dusk',w=800,h=500){
+  const r=rng((p.id+1)*7919+variant.length*31);
+  const id=uid();
+  const skies={
+    day:{beach:['#7FB9DE','#EAF4F8'],city:['#8FB6D9','#E8EDF2'],mountain:['#87B6DE','#F0F4EC'],suburb:['#93BEE2','#F2F0E6'],country:['#9AC2E0','#F5EFDF'],canal:['#8CB4D4','#EDEFE9']},
+    dusk:{beach:['#31386E','#E88F5E'],city:['#2B2B55','#D97B52'],mountain:['#333A6B','#E09A62'],suburb:['#3A3A68','#E8A468'],country:['#3E3968','#EFAE6B'],canal:['#333763','#D98D60']},
+    night:{beach:['#081328','#14264A'],city:['#060D20','#101F3E'],mountain:['#0A142E','#182648'],suburb:['#0A1428','#1A2A4C'],country:['#0B152C','#1C2C50'],canal:['#081226','#142446']}
+  };
+  const mode=(variant==='day'||variant==='aerial')?'day':variant==='night'?'night':'dusk';
+  const [top,bot]=skies[mode][p.scene]||skies[mode].suburb;
+  const dark=mode!=='day';
+  const win=dark?'#F2C97E':'#3E5673';
+  const sil=dark?'#0B1428':'#5B7290';
+  const sil2=dark?'#131F3C':'#7B92AC';
+  const ground=dark?'#0A1224':'#8FA98F';
+  let el='';
+  // sky
+  el+=`<defs><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bot}"/></linearGradient></defs>`;
+  el+=`<rect width="${w}" height="${h}" fill="url(#${id}s)"/>`;
+  // celestial
+  if(mode==='night'){for(let i=0;i<40;i++)el+=`<circle cx="${r()*w}" cy="${r()*h*.5}" r="${r()*1.3+.3}" fill="#fff" opacity="${.3+r()*.6}"/>`;el+=`<circle cx="${w*.78}" cy="${h*.18}" r="26" fill="#F5EBD0" opacity=".92"/>`;}
+  else{const cy=mode==='dusk'?h*.42:h*.2;el+=`<circle cx="${w*(.62+r()*.2)}" cy="${cy}" r="${mode==='dusk'?44:34}" fill="${mode==='dusk'?'#FBD38D':'#FFF7DC'}" opacity=".95"/>`;}
+  if(mode==='day')for(let i=0;i<3;i++){const cx=r()*w,cy=r()*h*.3+20;el+=`<ellipse cx="${cx}" cy="${cy}" rx="${60+r()*50}" ry="14" fill="#fff" opacity=".7"/><ellipse cx="${cx+40}" cy="${cy+8}" rx="${40+r()*40}" ry="11" fill="#fff" opacity=".55"/>`;}
+  const hor=h*.66;
+  // backdrop by scene
+  if(p.scene==='beach'){
+    el+=`<rect y="${hor}" width="${w}" height="${h-hor}" fill="${dark?'#0E1D3C':'#3E7FA8'}"/>`;
+    for(let i=0;i<5;i++)el+=`<path d="M0 ${hor+14+i*16} Q ${w*.25} ${hor+8+i*16} ${w*.5} ${hor+14+i*16} T ${w} ${hor+14+i*16}" stroke="${dark?'#1C325C':'#BEE0EE'}" stroke-width="2.5" fill="none" opacity="${.7-i*.1}"/>`;
+    if(mode!=='day')el+=`<rect x="${w*.6}" y="${hor}" width="10" height="${h-hor}" fill="${dark?'#F2C97E':'#FBD38D'}" opacity=".3"/>`;
+    el+=`<path d="M0 ${h} L0 ${h-52} Q ${w*.4} ${h-84} ${w} ${h-40} L ${w} ${h} Z" fill="${dark?'#101A30':'#E4D3AC'}"/>`;
+  }else if(p.scene==='mountain'){
+    el+=`<polygon points="0,${hor} ${w*.22},${h*.26} ${w*.44},${hor}" fill="${sil2}"/>`;
+    el+=`<polygon points="${w*.3},${hor} ${w*.56},${h*.18} ${w*.86},${hor}" fill="${sil}"/>`;
+    el+=`<polygon points="${w*.48},${h*.31} ${w*.56},${h*.18} ${w*.64},${h*.31} ${w*.6},${h*.31} ${w*.56},${h*.25} ${w*.52},${h*.31}" fill="#F4F6F8" opacity=".92"/>`;
+    el+=`<polygon points="${w*.62},${hor} ${w*.84},${h*.3} ${w},${hor}" fill="${sil2}"/>`;
+    el+=`<rect y="${hor}" width="${w}" height="${h-hor}" fill="${dark?'#0C1830':'#5E7A5E'}"/>`;
+  }else if(p.scene==='city'){
+    for(let i=0;i<11;i++){const bw=w*.055+r()*w*.05,bx=i*(w/11),bh=h*.16+r()*h*.34;el+=`<rect x="${bx}" y="${hor-bh}" width="${bw}" height="${bh}" fill="${i%2?sil2:sil}"/>`;
+      if(dark)for(let f=0;f<Math.floor(bh/26);f++)for(let c=0;c<2;c++)if(r()>.45)el+=`<rect x="${bx+6+c*(bw/2)}" y="${hor-bh+8+f*26}" width="${bw*.24}" height="10" fill="${win}" opacity="${.5+r()*.5}"/>`;}
+    el+=`<rect y="${hor}" width="${w}" height="${h-hor}" fill="${dark?'#0A1224':'#66788C'}"/>`;
+  }else if(p.scene==='canal'){
+    for(let i=0;i<9;i++){const bw=w/9,bx=i*bw,bh=h*.24+r()*h*.16;el+=`<rect x="${bx+2}" y="${hor-bh}" width="${bw-4}" height="${bh}" fill="${i%2?sil2:sil}"/><polygon points="${bx+2},${hor-bh} ${bx+bw/2},${hor-bh-22} ${bx+bw-2},${hor-bh}" fill="${i%2?sil:sil2}"/>`;
+      if(dark)for(let f=0;f<3;f++)el+=`<rect x="${bx+bw*.3}" y="${hor-bh+12+f*30}" width="${bw*.4}" height="13" fill="${win}" opacity=".8"/>`;}
+    el+=`<rect y="${hor}" width="${w}" height="${h-hor}" fill="${dark?'#0C1A34':'#42687E'}"/>`;
+    for(let i=0;i<4;i++)el+=`<path d="M0 ${hor+16+i*20} Q ${w*.3} ${hor+11+i*20} ${w*.6} ${hor+16+i*20} T ${w} ${hor+13+i*20}" stroke="${dark?'#1A2C50':'#A8C6D2'}" stroke-width="2" fill="none" opacity=".6"/>`;
+  }else{ // suburb / country
+    el+=`<path d="M0 ${hor} Q ${w*.3} ${hor-46} ${w*.55} ${hor} T ${w} ${hor-14} L ${w} ${h} L 0 ${h} Z" fill="${dark?'#0C1730':'#7C9A6D'}"/>`;
+    el+=`<path d="M0 ${hor+22} Q ${w*.45} ${hor-14} ${w} ${hor+26} L ${w} ${h} L 0 ${h} Z" fill="${dark?'#0A1428':'#8FAC7C'}" opacity=".9"/>`;
+  }
+  // main building
+  const cx=w*.5,base=h*.84;
+  const t=p.type;
+  function windows(x,y,cols,rows,cw,ch,gx,gy){let s='';for(let i=0;i<cols;i++)for(let j=0;j<rows;j++)s+=`<rect x="${x+i*gx}" y="${y+j*gy}" width="${cw}" height="${ch}" rx="1.5" fill="${win}" opacity="${dark?(.55+r()*.45):.9}"/>`;return s;}
+  const bodyF=dark?'#16233F':'#F2EFE7';
+  const bodyF2=dark?'#1D2C4C':'#E2DCCB';
+  const roofF=dark?'#0D1830':'#5E5648';
+  if(t==='Condominium'||t==='Apartment'||t==='Penthouse'){
+    const bw=w*.24,bh=h*.52,bx=cx-bw/2;
+    el+=`<rect x="${bx}" y="${base-bh}" width="${bw}" height="${bh}" rx="5" fill="${bodyF}" stroke="${dark?'#26385E':'#C9C2AE'}"/>`;
+    el+=windows(bx+14,base-bh+16,4,7,Math.max(2,(bw-28-30)/4),16,(bw-28)/4,(bh-30)/7);
+    el+=`<rect x="${bx-16}" y="${base-bh*.66}" width="16" height="${bh*.66}" fill="${bodyF2}"/>`;
+    el+=`<rect x="${bx+bw}" y="${base-bh*.5}" width="14" height="${bh*.5}" fill="${bodyF2}"/>`;
+  }else if(t==='Luxury Villa'||t==='Beach House'||t==='Vacation Home'){
+    const bw=w*.4,bx=cx-bw/2;
+    el+=`<rect x="${bx}" y="${base-h*.26}" width="${bw*.62}" height="${h*.26}" rx="4" fill="${bodyF}"/>`;
+    el+=`<rect x="${bx+bw*.55}" y="${base-h*.38}" width="${bw*.45}" height="${h*.38}" rx="4" fill="${bodyF2}"/>`;
+    el+=`<rect x="${bx-8}" y="${base-h*.27}" width="${bw*.64+16}" height="7" rx="3" fill="${roofF}"/>`;
+    el+=`<rect x="${bx+bw*.55-8}" y="${base-h*.39}" width="${bw*.45+16}" height="7" rx="3" fill="${roofF}"/>`;
+    el+=windows(bx+16,base-h*.2,3,1,bw*.13,h*.13,bw*.18,0);
+    el+=windows(bx+bw*.6,base-h*.32,2,2,bw*.14,h*.1,bw*.2,h*.16);
+    el+=`<rect x="${bx-30}" y="${base-6}" width="${bw+60}" height="6" rx="3" fill="${dark?'#0F1C38':'#CBD8E4'}"/>`;
+  }else if(t==='Townhouse'){
+    for(let i=0;i<3;i++){const bw=w*.11,bx=cx-w*.165+i*bw;
+      el+=`<rect x="${bx}" y="${base-h*.42}" width="${bw-3}" height="${h*.42}" fill="${i===1?bodyF2:bodyF}"/>`;
+      el+=`<polygon points="${bx},${base-h*.42} ${bx+(bw-3)/2},${base-h*.5} ${bx+bw-3},${base-h*.42}" fill="${roofF}"/>`;
+      el+=windows(bx+9,base-h*.36,2,3,bw*.24,15,bw*.42,h*.11);
+      el+=`<rect x="${bx+(bw-3)/2-8}" y="${base-30}" width="16" height="30" rx="2" fill="${dark?'#0B1630':'#5E5648'}"/>`;}
+  }else if(t==='Mountain Home'||t==='Chalet'){
+    const bw=w*.3,bx=cx-bw/2;
+    el+=`<polygon points="${bx-14},${base-h*.24} ${cx},${base-h*.5} ${bx+bw+14},${base-h*.24}" fill="${roofF}"/>`;
+    el+=`<rect x="${bx}" y="${base-h*.24}" width="${bw}" height="${h*.24}" fill="${bodyF}"/>`;
+    el+=`<polygon points="${bx+6},${base-h*.24} ${cx},${base-h*.465} ${bx+bw-6},${base-h*.24}" fill="${bodyF2}"/>`;
+    el+=`<rect x="${cx-bw*.09}" y="${base-h*.4}" width="${bw*.18}" height="${h*.15}" rx="2" fill="${win}" opacity=".9"/>`;
+    el+=windows(bx+16,base-h*.18,2,1,bw*.16,h*.09,bw*.6,0);
+  }else if(t==='Farm'){
+    const bw=w*.24,bx=cx-w*.24;
+    el+=`<rect x="${bx}" y="${base-h*.26}" width="${bw}" height="${h*.26}" fill="${bodyF}"/>`;
+    el+=`<polygon points="${bx-10},${base-h*.26} ${bx+bw/2},${base-h*.4} ${bx+bw+10},${base-h*.26}" fill="${roofF}"/>`;
+    el+=windows(bx+14,base-h*.2,3,1,bw*.16,h*.09,bw*.28,0);
+    const bnx=cx+w*.06,bnw=w*.17;
+    el+=`<rect x="${bnx}" y="${base-h*.2}" width="${bnw}" height="${h*.2}" fill="${dark?'#251A2E':'#A2543E'}"/>`;
+    el+=`<path d="M${bnx-8} ${base-h*.2} Q ${bnx+bnw/2} ${base-h*.36} ${bnx+bnw+8} ${base-h*.2} Z" fill="${dark?'#180F20':'#7E3B2C'}"/>`;
+    el+=`<rect x="${bnx+bnw/2-13}" y="${base-40}" width="26" height="40" fill="${dark?'#0F0A18':'#5E2A20'}"/>`;
+    for(let i=0;i<5;i++)el+=`<rect x="${w*.06+i*26}" y="${base-15}" width="3" height="15" fill="${dark?'#1A2540':'#8A7A5A'}"/><rect x="${w*.06+i*26-10}" y="${base-13}" width="24" height="3" fill="${dark?'#1A2540':'#8A7A5A'}"/>`;
+  }else{ // Single-Family
+    const bw=w*.3,bx=cx-bw/2;
+    el+=`<rect x="${bx}" y="${base-h*.28}" width="${bw}" height="${h*.28}" fill="${bodyF}"/>`;
+    el+=`<polygon points="${bx-12},${base-h*.28} ${bx+bw*.38},${base-h*.44} ${bx+bw*.76+12},${base-h*.28}" fill="${roofF}"/>`;
+    el+=`<rect x="${bx+bw*.76}" y="${base-h*.36}" width="${bw*.05}" height="${h*.08}" fill="${roofF}"/>`;
+    el+=windows(bx+14,base-h*.22,2,2,bw*.15,14,bw*.24,h*.1);
+    el+=`<rect x="${bx+bw*.66}" y="${base-46}" width="22" height="46" rx="2" fill="${dark?'#0B1630':'#5E5648'}"/>`;
+    el+=`<circle cx="${bx+bw*.7+14}" cy="${base-22}" r="2" fill="${win}"/>`;
+  }
+  // glow from windows at dusk/night
+  if(dark)el+=`<ellipse cx="${cx}" cy="${base}" rx="${w*.3}" ry="18" fill="${win}" opacity=".08"/>`;
+  // foreground vegetation
+  const palm=(x,s)=>{let o=`<path d="M${x} ${base} C ${x-4} ${base-40*s} ${x-2} ${base-56*s} ${x+6*s} ${base-70*s}" stroke="${sil}" stroke-width="${5*s}" fill="none"/>`;for(let a=0;a<5;a++){const ang=-2.4+a*.9;o+=`<path d="M${x+6*s} ${base-70*s} q ${Math.cos(ang)*34*s} ${Math.sin(ang)*22*s-8} ${Math.cos(ang)*52*s} ${Math.sin(ang)*30*s+6}" stroke="${sil}" stroke-width="${3.4*s}" fill="none" stroke-linecap="round"/>`;}return o;};
+  const pine=(x,s)=>`<polygon points="${x-16*s},${base} ${x},${base-52*s} ${x+16*s},${base}" fill="${sil}"/><polygon points="${x-12*s},${base-24*s} ${x},${base-62*s} ${x+12*s},${base-24*s}" fill="${sil}"/>`;
+  const tree=(x,s)=>`<rect x="${x-2.5*s}" y="${base-26*s}" width="${5*s}" height="${26*s}" fill="${sil}"/><circle cx="${x}" cy="${base-36*s}" r="${17*s}" fill="${sil}"/>`;
+  if(p.scene==='beach'){el+=palm(w*.12,1.1)+palm(w*.9,.9);}
+  else if(p.scene==='mountain'){el+=pine(w*.1,1.1)+pine(w*.18,.8)+pine(w*.88,1);}
+  else if(p.scene==='suburb'||p.scene==='country'){el+=tree(w*.1,1.1)+tree(w*.9,.95);}
+  // ground shadow
+  el+=`<rect y="${base}" width="${w}" height="${h-base}" fill="${ground}" opacity="${dark?1:.9}"/>`;
+  if(variant==='aerial'){ // simple aerial overlay
+    el=`<rect width="${w}" height="${h}" fill="${dark?'#0D1B33':'#7C9A6D'}"/>`;
+    for(let i=0;i<26;i++)el+=`<rect x="${r()*w}" y="${r()*h}" width="${18+r()*40}" height="${14+r()*30}" rx="3" fill="${dark?'#16264A':'#EDE7D6'}" opacity=".9" transform="rotate(${r()*20-10} ${w/2} ${h/2})"/>`;
+    el+=`<path d="M0 ${h*.3} Q ${w*.4} ${h*.5} ${w} ${h*.35}" stroke="${dark?'#233B66':'#C8BFA5'}" stroke-width="26" fill="none"/>`;
+    el+=`<rect x="${w*.38}" y="${h*.34}" width="${w*.24}" height="${h*.3}" rx="8" fill="${dark?'#F2C97E':'#FFF'}" stroke="${dark?'#0A1428':'#8A9A7A'}" stroke-width="4"/>`;
+    el+=`<text x="${w/2}" y="${h*.52}" text-anchor="middle" font-family="Georgia" font-size="20" fill="${dark?'#0A1428':'#5E5648'}">${esc(p.title.split(' ')[0])}</text>`;
+  }
+  if(variant==='plan'){ // floorplan
+    el=`<rect width="${w}" height="${h}" fill="#FDFBF6"/>`;
+    el+=`<rect x="${w*.14}" y="${h*.12}" width="${w*.72}" height="${h*.76}" fill="none" stroke="#22314F" stroke-width="5"/>`;
+    el+=`<line x1="${w*.14}" y1="${h*.5}" x2="${w*.58}" y2="${h*.5}" stroke="#22314F" stroke-width="3"/>`;
+    el+=`<line x1="${w*.58}" y1="${h*.12}" x2="${w*.58}" y2="${h*.88}" stroke="#22314F" stroke-width="3"/>`;
+    el+=`<line x1="${w*.36}" y1="${h*.5}" x2="${w*.36}" y2="${h*.88}" stroke="#22314F" stroke-width="3"/>`;
+    const lbl=(x,y,t2)=>`<text x="${x}" y="${y}" font-family="Georgia" font-size="17" fill="#54627E" text-anchor="middle">${t2}</text>`;
+    el+=lbl(w*.36,h*.32,'Living · Dining')+lbl(w*.25,h*.7,'Kitchen')+lbl(w*.47,h*.7,'Primary Suite')+lbl(w*.72,h*.32,'Bedroom 2')+lbl(w*.72,h*.7,'Terrace');
+    el+=`<rect x="${w*.6}" y="${h*.5}" width="${w*.24}" height="2" fill="#22314F" opacity=".4"/>`;
+    el+=`<text x="${w*.5}" y="${h*.07}" font-family="Georgia" font-size="15" fill="#8A94A6" text-anchor="middle">FLOOR PLAN — ${num(p.sqft)} SQ FT (illustrative)</text>`;
+  }
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(p.title)}">${el}</svg>`;
+}
+
+/* ================= MOCK DATA ================= */
+function P(id,title,type,city,country,region,scene,value,ticket,max,soldPct,draw,beds,baths,sqft,lot,hood,school,mapX,mapY,extra){
+  const sold=Math.min(max,Math.round(max*soldPct));
+  return Object.assign({id,title,type,city,country,region,scene,value,ticket,max,sold,draw,beds,baths,sqft,lot,hood,school,mapX,mapY,
+    entrants:Math.round(sold*(0.52+((id*37)%20)/100)),
+    amen:[],desc:'',featured:false},extra||{});
+}
+const AMEN={
+  beach:['Private beach access','Infinity pool','Outdoor kitchen','Floor-to-ceiling ocean views','Boat dock','Smart-home system','EV charging','Landscaped gardens'],
+  city:['24/7 concierge','Rooftop terrace','Fitness center','Wine cellar','Private elevator','Smart-home system','Valet parking','Panoramic skyline views'],
+  mountain:['Ski-in / ski-out','Stone fireplace','Heated floors','Cedar sauna','Hot tub','Game room','Boot warmers','Panoramic peak views'],
+  suburb:['Chef’s kitchen','Walk-in closets','Two-car garage','Landscaped yard','Home office','Finished basement','Solar panels','Smart security'],
+  country:['Working vineyard','Guest cottage','Barn & stables','Olive grove','Wood-burning oven','Well water','Solar array','Panoramic valley views'],
+  canal:['Original beams','Canal-view salon','Roof terrace','Boat mooring','Heated floors','Wine cellar','Bike storage','Historic facade']
+};
+const PROPS=[
+ P(0,'Ocean Drive Penthouse Residence','Condominium','Miami Beach','United States','North America','beach',2400000,75,32000,.79,'2026-09-15',3,3.5,2850,'—','South Beach / Art Deco District','Miami Beach Senior High',27,42,{featured:true,desc:'A full-floor penthouse above Ocean Drive with wraparound terraces, a private cabana, and unobstructed Atlantic views from every room.'}),
+ P(1,'Beverly Crest Modern Estate','Luxury Villa','Los Angeles','United States','North America','city',5800000,120,48000,.64,'2026-11-08',6,7,8200,'0.8 acres','Beverly Crest','Warner Avenue Elementary',18,40,{featured:true,desc:'Architectural glass-and-steel estate in the hills with a 75-foot infinity pool, screening room, and canyon-to-ocean views.'}),
+ P(2,'Fifth Avenue Skyline Penthouse','Penthouse','New York','United States','North America','city',8500000,150,60000,.71,'2027-01-20',4,4.5,4100,'—','Midtown / Central Park','PS 59 Beekman Hill',30,36,{featured:true,desc:'A trophy penthouse over Central Park: 14-foot ceilings, a paneled library, and a 1,200 sq ft terrace sixty floors above Manhattan.'}),
+ P(3,'Kensington Garden Mews House','Townhouse','London','United Kingdom','Europe','canal',3900000,95,42000,.58,'2026-12-05',4,3,3200,'—','Kensington & Chelsea','Fox Primary School',47,30,{desc:'A white-stucco Victorian mews house on a gated cobbled lane, minutes from Hyde Park, with a walled garden and mature wisteria.'}),
+ P(4,'Palm Jumeirah Signature Villa','Luxury Villa','Dubai','United Arab Emirates','Middle East','beach',6200000,110,58000,.83,'2026-10-12',5,6,7000,'0.4 acres','Palm Jumeirah Frond G','Dubai College',60,44,{featured:true,desc:'A beachfront signature villa on the Palm with 90 feet of private shoreline, a glass-edge pool, and skyline views of Dubai Marina.'}),
+ P(5,'Le Marais Haussmann Pied-à-Terre','Apartment','Paris','France','Europe','city',1800000,60,31000,.66,'2026-09-28',2,2,1450,'—','Le Marais, 4th arr.','École Massillon',48,32,{desc:'Herringbone parquet, gilded moldings, and Juliet balconies over a courtyard in the heart of the Marais.'}),
+ P(6,'Amalfi Cliffside Villa Aurora','Luxury Villa','Amalfi','Italy','Europe','beach',4300000,90,49000,.52,'2027-03-14',5,5,5400,'0.6 acres','Amalfi Coast','Liceo Marini Gioia',50,35,{desc:'Terraced lemon gardens cascade to the Tyrrhenian Sea beneath this 19th-century villa carved into the Amalfi cliffs.'}),
+ P(7,'Aspen Timberline Lodge','Mountain Home','Aspen','United States','North America','mountain',3500000,85,42000,.88,'2026-08-30',5,5.5,6100,'1.2 acres','Red Mountain','Aspen Community School',22,37,{featured:true,desc:'Hand-hewn timber, a great room with a 30-foot stone hearth, and ski-in access to Aspen Highlands.'}),
+ P(8,'Shibuya Sky Residence','Apartment','Tokyo','Japan','Asia','city',2100000,55,39000,.6,'2026-10-25',3,2,1680,'—','Shibuya / Ebisu','Tokyo International School',82,39,{desc:'A 38th-floor residence with Mount Fuji sightlines, a soaking tub of hinoki cypress, and concierge service.'}),
+ P(9,'Bondi Horizon Beach House','Beach House','Sydney','Australia','Oceania','beach',3200000,80,41000,.74,'2026-11-22',4,3,3300,'0.2 acres','Bondi Beach','Bondi Public School',85,68,{desc:'A sculptural beach house above the Bondi headland: board-formed concrete, sun decks, and whale-watching from the plunge pool.'}),
+ P(10,'Maple Grove Colonial','Single-Family Home','Austin','United States','North America','suburb',780000,25,32000,.69,'2026-09-05',4,2.5,2600,'0.3 acres','Maple Grove / Zilker','Zilker Elementary',24,42,{desc:'A sun-filled colonial on a quiet oak-lined street: wraparound porch, chef’s kitchen, and a backyard built for barbecues.'}),
+ P(11,'Alfama Terrace House','Townhouse','Lisbon','Portugal','Europe','canal',1100000,35,32000,.57,'2026-12-18',3,2,1900,'—','Alfama','Escola São Vicente',45,35,{desc:'Azulejo tiles, a rooftop terrace over the Tagus, and fado drifting up from the streets of Lisbon’s oldest quarter.'}),
+ P(12,'Caldera View Villa','Vacation Home','Santorini','Greece','Europe','beach',2600000,70,38000,.81,'2026-10-04',4,4,3100,'0.25 acres','Oia','Thira High School',52,36,{desc:'A cave-style villa whitewashed into the caldera rim, with a cantilevered pool suspended over the Aegean.'}),
+ P(13,'Verbier Alpine Chalet','Chalet','Verbier','Switzerland','Europe','mountain',5400000,125,45000,.49,'2027-02-08',6,6,6800,'0.9 acres','Verbier / Les Esserts','Verbier International School',49,32,{desc:'A ski-in chalet of century-old larch with a wellness level, wine grotto, and views across the Val de Bagnes.'}),
+ P(14,'Ubud Jungle Villa','Luxury Villa','Bali','Indonesia','Asia','country',950000,30,33000,.72,'2026-09-19',3,3,2700,'0.5 acres','Ubud / Tegallalang','Green School Bali',76,55,{desc:'An open-pavilion villa in the rice terraces: river-stone pool, lotus pond, and mornings with the jungle canopy.'}),
+ P(15,'Eixample Modernist Flat','Apartment','Barcelona','Spain','Europe','city',1400000,45,32000,.63,'2026-11-15',3,2,1750,'—','Eixample Dreta','Escola Fructuós Gelabert',46,35,{desc:'Catalan vaulted ceilings, stained glass galleries, and a chamfered-corner balcony steps from Passeig de Gràcia.'}),
+ P(16,'Clifton Bay Villa','Luxury Villa','Cape Town','South Africa','Africa','beach',2900000,65,45000,.55,'2027-01-10',5,5,4800,'0.35 acres','Clifton','Camps Bay High School',49,66,{desc:'Glass walls frame the Twelve Apostles and the Atlantic from this villa terraced into the Clifton hillside.'}),
+ P(17,'Hill Country Ranch','Farm','Fredericksburg','United States','North America','country',1900000,50,39000,.46,'2027-04-02',4,3,3400,'46 acres','Texas Hill Country','Fredericksburg HS',23,43,{desc:'A working ranch with live-oak pastures, a spring-fed pond, guest bunkhouse, and a stone farmhouse from 1911.'}),
+ P(18,'Herengracht Canal House','Townhouse','Amsterdam','Netherlands','Europe','canal',2300000,65,36000,.68,'2026-10-18',4,3,2900,'—','Grachtengordel','Amsterdam International CS',48,29,{desc:'A 1672 canal house on the Golden Bend: original beams, a hidden garden, and your own mooring on the Herengracht.'}),
+ P(19,'Brickell Tower Sky Condo','Condominium','Miami','United States','North America','city',1200000,40,31000,.77,'2026-09-09',2,2,1500,'—','Brickell','Southside Elementary',27,43,{desc:'A corner residence over Biscayne Bay with a sunrise terrace, resort deck, and Miami’s skyline at your feet.'}),
+ P(20,'Whistler Peaks Retreat','Mountain Home','Whistler','Canada','North America','mountain',2700000,70,39000,.61,'2026-12-28',4,4,3900,'0.7 acres','Whistler Creekside','Spring Creek Community School',16,30,{desc:'Post-and-beam mountain retreat with a slope-view hot tub, gear room, and five minutes to the Creekside gondola.'}),
+ P(21,'Chianti Stone Farmhouse','Farm','Tuscany','Italy','Europe','country',2200000,60,37000,.59,'2027-02-22',5,4,4300,'12 acres','Chianti Classico','Scuola di Greve',50,34,{desc:'A restored 17th-century casale among Sangiovese vines and olive groves, with a saltwater pool and stone barn.'}),
+ P(22,'Queen Anne View Townhouse','Townhouse','Seattle','United States','North America','suburb',1050000,35,30000,.65,'2026-11-01',3,2.5,2100,'0.1 acres','Queen Anne','John Hay Elementary',15,33,{desc:'A light-filled townhouse with Space Needle views from the roof deck and Elliott Bay sunsets from the kitchen.'}),
+ P(23,'Dubai Marina Loft','Apartment','Dubai','United Arab Emirates','Middle East','city',890000,30,30000,.7,'2026-08-20',2,2,1400,'—','Dubai Marina','Emirates International School',60,44,{desc:'A double-height loft over the Marina promenade: glass on three sides, yacht views, and a lap pool on the 40th floor.'}),
+ P(24,'Point Dume Beach House','Beach House','Malibu','United States','North America','beach',7100000,140,51000,.57,'2027-03-30',5,5.5,5600,'0.8 acres','Point Dume','Malibu High School',17,41,{featured:true,desc:'Fifty feet of private Malibu sand below a cliff-top compound with a guest house, orchard, and endless Pacific horizon.'}),
+ P(25,'Gion Heritage Machiya','Vacation Home','Kyoto','Japan','Asia','suburb',1300000,45,29000,.62,'2026-12-12',3,2,1800,'—','Gion / Higashiyama','Kyoto International School',81,40,{desc:'A meticulously restored wooden machiya with a moss courtyard, cedar bath, and lantern-lit lane to the Yasaka Shrine.'})
+];
+PROPS.forEach(p=>{p.amen=AMEN[p.scene]||AMEN.suburb;});
+const soldOut=PROPS[7]; // Aspen — closest draw, hottest
+
+const WINNERS=[
+ {name:'The Alvarez Family',won:'Beachfront Villa — Tulum, Mexico',value:2100000,tickets:4,spent:180,date:'May 2026',color:'#B96A4B',quote:'We entered with four tickets on a Sunday night. Three weeks later our daughters were choosing bedrooms overlooking the Caribbean. We still can’t believe it’s real.',scene:'beach',type:'Luxury Villa',story:'Marisol and Diego Alvarez, schoolteacher and paramedic from San Antonio, had saved for a decade toward a starter home.'},
+ {name:'Naomi Carter',won:'Suburban Craftsman — Portland, OR',value:840000,tickets:2,spent:50,date:'March 2026',color:'#4B7BB9',quote:'I’m a third-grade teacher. I’ve rented for 15 years. Two $25 tickets changed the entire trajectory of my life.',scene:'suburb',type:'Single-Family Home',story:'Naomi’s students threw her a "new house" party with paper keys. She now hosts the school book club on her porch.'},
+ {name:'Bill & Ruth Hendricks',won:'Mountain Lodge — Lake Tahoe, CA',value:1950000,tickets:10,spent:600,date:'January 2026',color:'#57855C',quote:'Retirement plans were "maybe a cabin someday." Then the drawing hit our numbers, live, verified, on camera. Someday arrived early.',scene:'mountain',type:'Mountain Home',story:'Married 41 years, the Hendricks watched the live drawing from their kitchen in Fresno with their grandkids on video call.'},
+ {name:'Dev Okafor',won:'Downtown Loft — Chicago, IL',value:720000,tickets:6,spent:150,date:'November 2025',color:'#8A5BB0',quote:'As a founder, I put every dollar into my startup. HomeJackpot let me own a home without pulling a cent from the company.',scene:'city',type:'Condominium',story:'Dev, 27, runs a logistics startup from his new loft’s spare room — the same room he won with ticket HJ-2025-084417.'},
+ {name:'Amara & John Osei',won:'Georgian Townhouse — Savannah, GA',value:1150000,tickets:3,spent:105,date:'September 2025',color:'#C08A3E',quote:'We verified the draw ourselves using the published seed. The math checked out. Then the keys arrived. Transparency is why we played.',scene:'canal',type:'Townhouse',story:'Software auditors by trade, the Oseis re-computed their winning draw from the public verification records before celebrating.'},
+ {name:'Sofia Lindqvist',won:'Seaside Cottage — Algarve, Portugal',value:680000,tickets:1,spent:20,date:'June 2025',color:'#3E8A96',quote:'One ticket. Twenty dollars. A cottage by the sea. My grandmother says I should buy a lottery ticket — I tell her I already did, sort of.',scene:'beach',type:'Vacation Home',story:'Sofia, a nurse from Gothenburg, won with the single entry she bought during her lunch break. She summers there with her mother.'}
+];
+
+const FAQS=[
+ ['How does a HomeJackpot property drawing work?','A homeowner lists their property with a target valuation, a fixed number of entries, an entry price, and a campaign duration. Buyers purchase entries for a chance to win. When all entries sell — or the deadline arrives — a winner is drawn using a cryptographically verifiable random process, observed by an independent auditor, and the deed transfers through a licensed escrow provider. (In this prototype, every step is simulated.)'],
+ ['What happens if not all tickets sell before the deadline?','Sellers choose one of three rules at listing time: (1) Draw anyway — the drawing proceeds and the seller keeps proceeds; (2) Extend once — the campaign extends up to 60 days; (3) Full refund — all entries are refunded automatically and the listing closes. The rule is displayed on every property page before you enter.'],
+ ['Is this legal? Is it gambling?','This is a demonstration prototype only — no real drawings, payments, or transfers occur. A production platform of this kind would require prize-competition, sweepstakes, or raffle licensing that varies by jurisdiction, plus AML/KYC compliance, and would operate only where regulations permit.'],
+ ['How are winners selected?','Winning entries are drawn from the sealed entry pool using a published random seed generated at draw time (commit–reveal), so anyone can re-compute and verify the result. An independent auditing firm certifies each drawing, and full records are published in the Transparency Center.'],
+ ['What does it cost to enter?','Entry prices are set per property — most range from $20 to $150. You can buy a single entry. There are no fees for buyers beyond the ticket price; the platform fee is paid from seller proceeds.'],
+ ['What do sellers actually receive?','Sellers receive total entry sales minus the platform fee (8%) and escrow/legal costs (~1%). Because campaigns are priced above appraised value to account for demand, most sellers net 3–9% more than a traditional sale — without staging, showings, or agent commissions.'],
+ ['What if I win — what taxes and costs apply?','Winners are responsible for applicable taxes on prize value, which vary by country. HomeJackpot’s concierge team coordinates title transfer, and every campaign includes a cash-alternative option (typically 60% of property value) if you prefer money to keys.'],
+ ['Can I sell or transfer my tickets?','No. Entries are tied to your verified identity to prevent fraud and scalping. You can, however, gift an entry to a family member at purchase time.'],
+ ['How do you verify sellers actually own the property?','Every listing passes a title search, lien check, third-party appraisal, and notarized ownership affidavit before going live. Properties are held in escrow for the duration of the campaign, so a seller cannot withdraw or re-sell mid-drawing.'],
+ ['Is my money safe before the drawing?','All entry funds sit in segregated escrow accounts with a regulated trustee — never in HomeJackpot’s operating accounts — until the drawing completes and the transfer clears. If a campaign is cancelled, refunds are automatic.']
+];
+
+/* live activity feed generator */
+const FEED_NAMES=['Elena R.','Marcus T.','Priya S.','Jack W.','Aiko N.','Louis M.','Sofia B.','Omar H.','Grace L.','Mateus C.','Nina P.','Tom D.','Yara K.','Ben A.','Chloe F.'];
+const FEED_PLACES=['London','Austin','Toronto','Berlin','Singapore','Dubai','Lagos','São Paulo','Sydney','Amsterdam','Chicago','Seoul','Lisbon','Nairobi','Oslo'];
+function feedEvent(i){
+  const r=rng(i*613+11);
+  const p=PROPS[Math.floor(r()*PROPS.length)];
+  const n=FEED_NAMES[Math.floor(r()*FEED_NAMES.length)];
+  const pl=FEED_PLACES[Math.floor(r()*FEED_PLACES.length)];
+  const qty=[1,2,3,5,10,20][Math.floor(r()*6)];
+  const kinds=[
+    {i:'🎟️',t:`<b>${n}</b> from ${pl} bought <b>${qty} entr${qty>1?'ies':'y'}</b> for ${esc(p.title)}`},
+    {i:'❤️',t:`<b>${n}</b> saved <b>${esc(p.title)}</b> to favorites`},
+    {i:'🏠',t:`A new property was listed in <b>${esc(p.city)}, ${esc(p.country)}</b>`},
+    {i:'🔥',t:`<b>${esc(p.title)}</b> just passed <b>${Math.round(p.sold/p.max*100)}% sold</b>`},
+    {i:'🎉',t:`Drawing for a ${esc(p.type.toLowerCase())} in ${esc(p.city)} is now <b>fully subscribed</b>`}
+  ];
+  return {icon:kinds[Math.floor(r()*kinds.length)].i,text:kinds[Math.floor(r()*kinds.length)].t,ago:Math.floor(r()*50+2)+'s ago'};
+}
+
+/* ================= APP STATE (in-memory only) ================= */
+const state={
+  user:null,route:'',favorites:new Set([0,7,12]),compare:new Set(),
+  balance:2500,
+  entries:[],notifications:[],savedSearches:[],
+  drawnWinners:{},feedTimer:null,feedIdx:0
+};
+function seedUser(name,email,role){
+  state.user={name,email,role,initials:name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase(),tier:'Gold',refCode:'HJ-'+name.split(' ')[0].toUpperCase()+'26',joined:'March 2026'};
+  if(!state.entries.length){
+    state.entries=[
+      mkEntry(PROPS[0],5,'2026-05-14'),mkEntry(PROPS[7],10,'2026-04-02'),
+      mkEntry(PROPS[12],3,'2026-06-11'),mkEntry(PROPS[4],2,'2026-06-25'),
+      Object.assign(mkEntry({id:99,title:'Napa Valley Estate (closed)',ticket:80,max:40000,draw:'2026-05-30'},4,'2026-03-18'),{closed:true,result:'Not selected'})
+    ];
+    state.notifications=[
+      {icon:'⏰',text:'Aspen Timberline Lodge drawing is in '+daysUntil('2026-08-30')+' days — you hold 10 entries.',time:'2h ago',unread:true},
+      {icon:'🔥',text:'Palm Jumeirah Signature Villa just passed 80% sold.',time:'6h ago',unread:true},
+      {icon:'🎁',text:'Your referral code was used by 2 friends — 4 bonus entries credited.',time:'1d ago',unread:true},
+      {icon:'📉',text:'Price alert: new listings under $40/ticket in Europe.',time:'2d ago',unread:false},
+      {icon:'✅',text:'Identity verification complete. Your account is fully verified.',time:'5d ago',unread:false}
+    ];
+    state.savedSearches=[{name:'Beachfront under $100',q:'Beach House · ≤$100 · Any country',results:6},{name:'European apartments',q:'Apartment · Europe',results:4}];
+  }
+}
+function mkEntry(p,qty,date){
+  const r=rng(p.id*991+qty);
+  const tix=Array.from({length:qty},()=>ticketId(r));
+  return {pid:p.id,title:p.title,qty,tickets:tix,date,cost:qty*p.ticket,draw:p.draw,ticket:p.ticket,max:p.max};
+}
+function ticketId(r){return 'HJ-2026-'+String(Math.floor(r()*9e5+1e5))+'-'+String.fromCharCode(65+Math.floor(r()*26))+String.fromCharCode(65+Math.floor(r()*26))}
+
+/* platform aggregate stats */
+const STATS={props:PROPS.length+142,tickets:PROPS.reduce((a,p)=>a+p.sold,0)+3216450,winners:WINNERS.length+41,countries:34,awarded:187000000};
+
+/* ================= SHARED UI ================= */
+function toast(msg,icon='✨'){
+  const t=document.createElement('div');t.className='toast';t.innerHTML=`<span>${icon}</span><span>${msg}</span>`;
+  $('#toasts').appendChild(t);
+  setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),350)},4200);
+}
+function openModal(html,wide){$('#modalBox').className='modal'+(wide?' wide':'');$('#modalBox').innerHTML=html;$('#modalVeil').classList.add('open');document.body.style.overflow='hidden'}
+function closeModal(){$('#modalVeil').classList.remove('open');document.body.style.overflow=''}
+$('#modalVeil').addEventListener('click',e=>{if(e.target.id==='modalVeil')closeModal()});
+function confetti(n=80){
+  const glyphs=['🎉','✨','🎊','💛','🏠','⭐'];
+  for(let i=0;i<n;i++){
+    const c=document.createElement('div');c.className='confetti';c.textContent=glyphs[i%glyphs.length];
+    c.style.left=Math.random()*100+'vw';c.style.animationDuration=(2.2+Math.random()*2.5)+'s';c.style.fontSize=(0.7+Math.random()*1.1)+'rem';
+    document.body.appendChild(c);setTimeout(()=>c.remove(),5000);
+  }
+}
+function observeReveals(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12});
+  $$('.reveal').forEach(el=>io.observe(el));
+}
+function animateCounters(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;io.unobserve(e.target);
+    const el=e.target,target=+el.dataset.count,pre=el.dataset.pre||'',suf=el.dataset.suf||'';
+    const t0=performance.now(),dur=1800;
+    (function tick(t){const k=Math.min(1,(t-t0)/dur),ease=1-Math.pow(1-k,3);
+      el.textContent=pre+Math.round(target*ease).toLocaleString()+suf;
+      if(k<1)requestAnimationFrame(tick)})(t0);
+  }),{threshold:.4});
+  $$('[data-count]').forEach(el=>io.observe(el));
+}
+function progressHTML(p){
+  const pct=Math.round(p.sold/p.max*100);
+  return `<div class="progress${pct>=80?' hot':''}"><i style="width:0" data-w="${pct}%"></i></div>
+  <div class="prop-meta"><span><b>${pct}%</b> sold · ${num(p.max-p.sold)} left</span><span>Draws <b>${new Date(p.draw).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</b></span></div>`;
+}
+function animateBars(){requestAnimationFrame(()=>setTimeout(()=>$$('[data-w]').forEach(b=>b.style.width=b.dataset.w),60))}
+function propCard(p){
+  const fav=state.favorites.has(p.id);
+  const pct=Math.round(p.sold/p.max*100);
+  return `<article class="prop-card reveal" onclick="go('property/${p.id}')">
+    <div class="prop-media">${art(p,'dusk',640,400)}
+      <div class="prop-tags">${pct>=98?'<span class="tag tag-live">Drawing soon</span>':pct>=80?'<span class="tag tag-gold">Almost sold out</span>':p.featured?'<span class="tag tag-gold">Featured</span>':''}<span class="tag tag-dark">${esc(p.type)}</span></div>
+      <button class="fav-btn ${fav?'faved':''}" onclick="event.stopPropagation();toggleFav(${p.id},this)" title="Save to favorites">${fav?'♥':'♡'}</button>
+    </div>
+    <div class="prop-body">
+      <div class="prop-loc">📍 ${esc(p.city)}, ${esc(p.country)}</div>
+      <div class="prop-title">${esc(p.title)}</div>
+      <div class="prop-specs"><span>🛏 ${p.beds} bd</span><span>🛁 ${p.baths} ba</span><span>📐 ${num(p.sqft)} sqft</span><span>👥 ${num(p.entrants)} entrants</span></div>
+      <div class="prop-nums"><div class="val">${money(p.value)}</div><div class="per"><b>${money(p.ticket)}</b><div class="tiny">per entry</div></div></div>
+      ${progressHTML(p)}
+      <div class="flex" style="margin-top:6px"><button class="btn btn-navy btn-sm" style="flex:1" onclick="event.stopPropagation();go('property/${p.id}')">View drawing</button><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();toggleCompare(${p.id})" title="Compare">⇄</button></div>
+    </div>
+  </article>`;
+}
+function toggleFav(id,btn){
+  if(state.favorites.has(id)){state.favorites.delete(id);toast('Removed from favorites','💔')}
+  else{state.favorites.add(id);toast('Saved to favorites','❤️')}
+  if(btn){btn.classList.toggle('faved');btn.textContent=state.favorites.has(id)?'♥':'♡'}
+}
+function toggleCompare(id){
+  if(state.compare.has(id))state.compare.delete(id);
+  else if(state.compare.size>=3){toast('Compare holds up to 3 properties','⚖️');return}
+  else state.compare.add(id);
+  renderCompareBar();
+}
+function renderCompareBar(){
+  const bar=$('#compareBar');
+  if(!state.compare.size){bar.classList.remove('open');return}
+  bar.classList.add('open');
+  bar.innerHTML=`<div class="wrap flex between"><div class="compare-items"><b style="margin-right:6px">Compare (${state.compare.size}/3)</b>
+    ${[...state.compare].map(id=>{const p=PROPS[id];return `<span class="cmp-chip">${esc(p.title.split(' ').slice(0,3).join(' '))}<button onclick="toggleCompare(${id})">✕</button></span>`}).join('')}</div>
+    <div class="flex"><button class="btn btn-gold btn-sm" onclick="go('compare')" ${state.compare.size<2?'disabled':''}>Compare properties →</button><button class="btn btn-ghost-light btn-sm" onclick="state.compare.clear();renderCompareBar()">Clear</button></div></div>`;
+}
+function countdownHTML(dateStr,idSuffix){
+  return `<div class="countdown" data-cd="${dateStr}" id="cd-${idSuffix}">
+    <div class="cd-cell"><b>--</b><span>Days</span></div><div class="cd-cell"><b>--</b><span>Hrs</span></div>
+    <div class="cd-cell"><b>--</b><span>Min</span></div><div class="cd-cell"><b>--</b><span>Sec</span></div></div>`;
+}
+let cdTimer=null;
+function startCountdowns(){
+  clearInterval(cdTimer);
+  const tick=()=>{$$('[data-cd]').forEach(el=>{
+    let ms=new Date(el.dataset.cd)-new Date(NOW.getTime()+(Date.now()%864e5));
+    if(ms<0)ms=0;
+    const d=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4),ss=Math.floor(ms%6e4/1e3);
+    const cells=el.querySelectorAll('b');
+    [d,hh,mm,ss].forEach((v,i)=>cells[i].textContent=pad(v));
+  })};
+  tick();cdTimer=setInterval(tick,1000);
+}
+
+/* ================= NAV / FOOTER ================= */
+const NAV=[['browse','Browse'],['how-it-works','How It Works'],['sell','Sell Your Home'],['winners','Winners'],['transparency','Transparency'],['faq','FAQ']];
+function renderChrome(){
+  $('#brandName').textContent=BRAND.name;$('#logoMark').textContent=BRAND.mark;
+  const cur=state.route.split('/')[0]||'home';
+  $('#navLinks').innerHTML=NAV.map(([r,l])=>`<a href="#/${r}" class="${cur===r?'active':''}">${l}</a>`).join('');
+  $('#navCta').innerHTML=state.user
+    ? `<button class="bell" onclick="toggleNotifs(event)" title="Notifications">🔔${state.notifications.some(n=>n.unread)?'<span class="dot"></span>':''}</button>
+       <button class="avatar-chip" onclick="go('dashboard')"><span class="avatar">${state.user.initials}</span>${esc(state.user.name.split(' ')[0])}</button>`
+    : `<a class="btn btn-ghost btn-sm" href="#/login">Sign in</a><a class="btn btn-gold btn-sm" href="#/register">Get started</a>`;
+  $('#mobileMenu').innerHTML=NAV.map(([r,l])=>`<a href="#/${r}">${l}</a>`).join('')
+    +(state.user?`<a href="#/dashboard">My Dashboard</a><a href="#/wallet">Wallet</a>`:`<a href="#/login">Sign in</a><a href="#/register">Get started</a>`);
+  $('#siteFooter').innerHTML=`<div class="wrap">
+    <div class="foot-main">
+      <div><div class="logo" style="color:#fff;margin-bottom:14px"><span class="logo-mark">${BRAND.mark}</span>${BRAND.name}</div>
+        <p style="font-size:.9rem;max-width:280px">${BRAND.tagline} Transparent, community-powered property drawings for extraordinary homes worldwide.</p>
+        <div class="flex mt2" style="gap:9px">${['𝕏','in','▶','◎'].map(s=>`<span style="width:34px;height:34px;border:1px solid rgba(255,255,255,.2);border-radius:50%;display:grid;place-items:center;font-size:.8rem;cursor:pointer">${s}</span>`).join('')}</div></div>
+      <div><h4>Marketplace</h4><a href="#/browse">Browse properties</a><a href="#/browse">Ending soon</a><a href="#/winners">Past winners</a><a href="#/draw/7">Live drawings</a></div>
+      <div><h4>Sellers</h4><a href="#/sell">List your home</a><a href="#/sell">Pricing & fees</a><a href="#/how-it-works">Seller guide</a><a href="#/seller">Seller dashboard</a></div>
+      <div><h4>Trust</h4><a href="#/transparency">Transparency center</a><a href="#/transparency">Drawing records</a><a href="#/transparency">Security</a><a href="#/faq">FAQ</a></div>
+      <div><h4>Company</h4><a href="#/about">About us</a><a href="#/contact">Contact</a><a href="#/about">Careers</a><a href="#/about">Press</a></div>
+    </div>
+    <div class="foot-legal"><span>© 2026 ${BRAND.legal} — Demonstration prototype. Not an offer to sell property or conduct prize drawings.</span>
+    <span>Simulated content · No real transactions · 18+ conceptually</span></div></div>`;
+}
+function toggleNotifs(e){
+  e.stopPropagation();
+  const old=$('.dropdown');if(old){old.remove();return}
+  const dd=document.createElement('div');dd.className='dropdown';
+  dd.innerHTML=`<div class="dd-head">Notifications <button class="tiny" style="color:var(--gold-deep);font-weight:700" onclick="state.notifications.forEach(n=>n.unread=false);this.closest('.dropdown').remove();renderChrome()">Mark all read</button></div>
+    ${state.notifications.map(n=>`<div class="dd-item ${n.unread?'unread':''}"><span>${n.icon}</span><div>${n.text}<div class="tiny">${n.time}</div></div></div>`).join('')}`;
+  e.currentTarget.parentElement.style.position='relative';
+  e.currentTarget.parentElement.appendChild(dd);
+  setTimeout(()=>document.addEventListener('click',()=>dd.remove(),{once:true}),0);
+}
+$('#hamBtn').addEventListener('click',()=>$('#mobileMenu').classList.toggle('open'));
+
+/* ================= ROUTER ================= */
+function go(route){location.hash='#/'+route}
+window.addEventListener('hashchange',render);
+function render(){
+  $('#mobileMenu').classList.remove('open');
+  const hash=location.hash.replace(/^#\//,'')||'home';
+  state.route=hash;
+  const [page,arg]=hash.split('/');
+  const app=$('#app');
+  const fn=PAGES[page]||PAGES.home;
+  clearInterval(state.feedTimer);
+  window.scrollTo(0,0);
+  app.innerHTML=fn(arg);
+  $('#siteHeader').classList.toggle('on-dark',page==='home'||page==='draw');
+  renderChrome();
+  observeReveals();animateCounters();animateBars();startCountdowns();renderCompareBar();
+  if(PAGES._after[page])PAGES._after[page](arg);
+}
+const PAGES={_after:{}};
+
+/* ================= HOME ================= */
+PAGES.home=()=>{
+  const featured=PROPS.filter(p=>p.featured).slice(0,3);
+  const ending=[...PROPS].sort((a,b)=>new Date(a.draw)-new Date(b.draw)).slice(0,4);
+  return `
+  <div class="hero">
+    <div class="hero-art">${art(PROPS[24],'dusk',1600,900)}</div>
+    <div class="hero-veil"></div>
+    <div class="wrap" style="width:100%"><div class="hero-inner">
+      <span class="eyebrow" style="color:var(--gold-bright)">The world's first property drawing marketplace</span>
+      <h1 class="h-xl">Your dream home could cost <em>less than $100</em></h1>
+      <p class="lede">Enter transparent property drawings for a chance to own extraordinary homes. Own your dream home for the price of dinner.</p>
+      <div class="flex mt3" style="gap:14px;flex-wrap:wrap">
+        <a class="btn btn-gold btn-lg" href="#/browse">Browse drawings →</a>
+        <a class="btn btn-ghost-light btn-lg" href="#/how-it-works">How it works</a>
+      </div>
+      <div class="hero-badges">
+        <span>🛡 <b>Escrow-protected</b> entries</span><span>🎲 <b>Independently audited</b> drawings</span><span>🌍 <b>34 countries</b> and counting</span>
+      </div>
+    </div></div>
+    <div class="hero-scroll">Scroll ▾</div>
+  </div>
+  <div class="stats-band"><div class="wrap stats-grid">
+    <div class="stat"><div class="num" data-count="${STATS.props}">0</div><div class="lbl">Properties listed</div></div>
+    <div class="stat"><div class="num" data-count="${Math.round(STATS.tickets/1000)}" data-suf="K+">0</div><div class="lbl">Tickets sold</div></div>
+    <div class="stat"><div class="num" data-count="${STATS.winners}">0</div><div class="lbl">Winners created</div></div>
+    <div class="stat"><div class="num" data-count="${STATS.countries}">0</div><div class="lbl">Countries represented</div></div>
+    <div class="stat"><div class="num" data-count="${Math.round(STATS.awarded/1e6)}" data-pre="$" data-suf="M+">0</div><div class="lbl">Property value awarded</div></div>
+  </div></div>
+  <section><div class="wrap">
+    <div class="sec-head flex between" style="max-width:none;align-items:flex-end;flex-wrap:wrap;gap:18px">
+      <div><span class="eyebrow">Featured drawings</span><h2 class="h-lg">Extraordinary homes,<br>ordinary ticket prices</h2></div>
+      <a class="btn btn-ghost" href="#/browse">View all ${PROPS.length} properties →</a>
+    </div>
+    <div class="prop-grid">${featured.map(propCard).join('')}</div>
+  </div></section>
+  <section style="background:var(--paper);border-block:1px solid var(--line-2)"><div class="wrap">
+    <div class="sec-head center"><span class="eyebrow" style="justify-content:center">Three steps to keys</span><h2 class="h-lg">How ${BRAND.name} works</h2>
+    <p class="lede" style="margin:0 auto">Transforming residential real estate ownership through transparent, regulated, community-powered property drawings.</p></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">
+      ${[['01','Browse verified homes','Every property is title-checked, independently appraised, and held in escrow for the full campaign.'],
+         ['02','Buy entries from $20','Choose your home, buy as many entries as you like, and receive verifiable ticket numbers instantly.'],
+         ['03','Win at a live drawing','A cryptographically verifiable draw — observed by independent auditors — selects one winning ticket. Keys, not mortgages.']]
+        .map(([n,t,d])=>`<div class="reveal center" style="padding:20px"><div class="serif" style="font-size:3rem;color:var(--gold);opacity:.85">${n}</div><h3 class="h-md mt1">${t}</h3><p class="muted mt1" style="font-size:.95rem">${d}</p></div>`).join('')}
+    </div>
+    <div class="center mt3"><a class="btn btn-navy" href="#/how-it-works">See the full process →</a></div>
+  </div></section>
+  <section><div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Ending soon</span><h2 class="h-lg">Drawings closing next</h2></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(255px,1fr))">
+      ${ending.map(p=>`<div class="panel reveal" style="padding:0;overflow:hidden;cursor:pointer" onclick="go('property/${p.id}')">
+        <div style="aspect-ratio:16/9;overflow:hidden">${art(p,'night',560,320)}</div>
+        <div style="padding:18px 20px">
+          <div class="tiny" style="letter-spacing:.1em;text-transform:uppercase">📍 ${esc(p.city)} · draws ${new Date(p.draw).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</div>
+          <b class="serif" style="font-size:1.05rem">${esc(p.title)}</b>
+          <div class="mt1">${progressHTML(p)}</div>
+        </div></div>`).join('')}
+    </div>
+  </div></section>
+  <section style="background:var(--navy-950);color:#fff"><div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center" id="homeSplit">
+    <div class="reveal">
+      <span class="eyebrow" style="color:var(--gold-bright)">Live on the platform</span>
+      <h2 class="h-lg" style="color:#fff">A marketplace that never sleeps</h2>
+      <p style="color:rgba(255,255,255,.75);margin-top:14px">Watch entries, listings, and drawings happen in real time across ${STATS.countries} countries. Every event is recorded to the public audit log.</p>
+      <a class="btn btn-gold mt3" href="#/register">Join ${num(287412)} members →</a>
+    </div>
+    <div class="panel reveal" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)">
+      <h3 style="color:#fff">⚡ Live activity</h3><div class="feed" id="homeFeed" style="color:rgba(255,255,255,.85)"></div>
+    </div>
+  </div></section>
+  <section><div class="wrap">
+    <div class="sec-head center"><span class="eyebrow" style="justify-content:center">Winner stories</span><h2 class="h-lg">Real keys. Real people.</h2></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+      ${WINNERS.slice(0,3).map(w=>`<div class="panel reveal center">
+        <div class="w-face" style="background:${w.color};margin:0 auto 14px;width:62px;height:62px;font-size:1.3rem">${w.name.split(' ').map(x=>x[0]).join('').slice(0,2)}</div>
+        <p class="w-quote" style="font-size:1rem">“${w.quote.split('.')[0]}.”</p>
+        <b>${w.name}</b><div class="tiny">Won ${w.won} · ${money(w.value)}</div></div>`).join('')}
+    </div>
+    <div class="center mt3"><a class="btn btn-ghost" href="#/winners">Meet all our winners →</a></div>
+  </div></section>
+  <section style="padding-bottom:20px"><div class="wrap">
+    <div class="panel" style="background:linear-gradient(120deg,var(--navy-900),var(--navy-700));color:#fff;padding:52px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center" id="sellCta">
+      <div><span class="eyebrow" style="color:var(--gold-bright)">For homeowners</span>
+      <h2 class="h-lg" style="color:#fff">Sell your home to a community, not a buyer</h2>
+      <p style="color:rgba(255,255,255,.75);margin-top:12px">No showings. No chains. No price cuts. List your property, sell entries at scale, and typically net 3–9% above appraisal.</p></div>
+      <div class="center"><a class="btn btn-gold btn-lg" href="#/sell">Estimate my proceeds →</a><div class="tiny mt2" style="color:rgba(255,255,255,.55)">Free valuation · 8% flat platform fee</div></div>
+    </div>
+  </div></section>`;
+};
+PAGES._after.home=()=>{
+  const feed=$('#homeFeed');if(!feed)return;
+  const push=()=>{ if(!document.body.contains(feed))return clearInterval(state.feedTimer);
+    const ev=feedEvent(state.feedIdx++);
+    feed.insertAdjacentHTML('afterbegin',`<div class="feed-item"><div class="feed-ico">${ev.icon}</div><div>${ev.text}<div class="tiny" style="color:rgba(255,255,255,.4)">${ev.ago}</div></div></div>`);
+    while(feed.children.length>5)feed.lastElementChild.remove();
+  };
+  push();push();push();
+  state.feedTimer=setInterval(push,3400);
+  const split=$('#homeSplit'),cta=$('#sellCta');
+  const mq=()=>{const m=innerWidth<900;split.style.gridTemplateColumns=m?'1fr':'1fr 1fr';cta.style.gridTemplateColumns=m?'1fr':'1.2fr .8fr'};
+  mq();addEventListener('resize',mq);
+};
+
+/* ================= BROWSE ================= */
+const browseFilters={country:'',type:'',price:'',beds:'',baths:'',value:'',remaining:'',drawBy:'',sort:'featured',q:''};
+PAGES.browse=()=>{
+  const countries=[...new Set(PROPS.map(p=>p.country))].sort();
+  const types=[...new Set(PROPS.map(p=>p.type))].sort();
+  return `<section style="padding-top:44px"><div class="wrap">
+    <span class="eyebrow">Marketplace</span>
+    <div class="flex between" style="flex-wrap:wrap;gap:14px;margin:10px 0 26px"><h1 class="h-lg">Browse property drawings</h1>
+      <div class="flex"><button class="btn btn-ghost btn-sm" onclick="saveSearch()">💾 Save this search</button><button class="btn btn-ghost btn-sm" onclick="showMap()">🗺 Map view</button></div></div>
+    <div class="browse-layout">
+      <aside class="filters">
+        <div class="flex between"><h3>Filters</h3><button class="tiny" style="color:var(--gold-deep);font-weight:700" onclick="resetFilters()">Reset all</button></div>
+        <div class="f-group"><label>Search</label><input class="input" placeholder="City, country, name…" value="${esc(browseFilters.q)}" oninput="setFilter('q',this.value)"></div>
+        <div class="f-group"><label>Country</label><select onchange="setFilter('country',this.value)">
+          <option value="">All countries</option>${countries.map(c=>`<option ${browseFilters.country===c?'selected':''}>${c}</option>`).join('')}</select></div>
+        <div class="f-group"><label>Property type</label><div class="chip-row">${types.map(t=>`<button class="chip ${browseFilters.type===t?'on':''}" onclick="setFilter('type',browseFilters.type==='${esc(t)}'?'':'${esc(t)}')">${t}</button>`).join('')}</div></div>
+        <div class="f-group"><label>Ticket price — <span class="range-out" id="priceOut">${browseFilters.price?'≤ $'+browseFilters.price:'Any'}</span></label>
+          <input type="range" min="20" max="150" step="5" value="${browseFilters.price||150}" oninput="$('#priceOut').textContent='≤ $'+this.value" onchange="setFilter('price',this.value)"></div>
+        <div class="f-group"><label>Property value — <span class="range-out" id="valOut">${browseFilters.value?'≤ '+money(browseFilters.value):'Any'}</span></label>
+          <input type="range" min="500000" max="9000000" step="250000" value="${browseFilters.value||9000000}" oninput="$('#valOut').textContent='≤ $'+(+this.value/1e6).toFixed(2)+'M'" onchange="setFilter('value',this.value)"></div>
+        <div class="f-group"><label>Bedrooms</label><div class="chip-row">${[1,2,3,4,5].map(b=>`<button class="chip ${browseFilters.beds==b?'on':''}" onclick="setFilter('beds',browseFilters.beds==${b}?'':${b})">${b}+</button>`).join('')}</div></div>
+        <div class="f-group"><label>Bathrooms</label><div class="chip-row">${[1,2,3,4].map(b=>`<button class="chip ${browseFilters.baths==b?'on':''}" onclick="setFilter('baths',browseFilters.baths==${b}?'':${b})">${b}+</button>`).join('')}</div></div>
+        <div class="f-group"><label>Drawing date</label><select onchange="setFilter('drawBy',this.value)">
+          <option value="">Any time</option><option value="2026-10-01" ${browseFilters.drawBy==='2026-10-01'?'selected':''}>Next 90 days</option><option value="2027-01-01" ${browseFilters.drawBy==='2027-01-01'?'selected':''}>By end of 2026</option><option value="2027-12-31" ${browseFilters.drawBy==='2027-12-31'?'selected':''}>By end of 2027</option></select></div>
+        <div class="f-group"><label>Tickets remaining</label><select onchange="setFilter('remaining',this.value)">
+          <option value="">Any</option><option value="90" ${browseFilters.remaining==='90'?'selected':''}>Nearly sold out (≥90%)</option><option value="75" ${browseFilters.remaining==='75'?'selected':''}>Hot (≥75% sold)</option><option value="0" ${browseFilters.remaining==='0'?'selected':''}>Plenty available</option></select></div>
+      </aside>
+      <div>
+        <div class="browse-top">
+          <div class="result-count" id="resultCount"></div>
+          <select style="width:auto" onchange="setFilter('sort',this.value)">
+            ${[['featured','Sort: Featured'],['ending','Ending soonest'],['priceAsc','Ticket price ↑'],['priceDesc','Ticket price ↓'],['valueDesc','Property value ↓'],['pct','% sold ↓']].map(([v,l])=>`<option value="${v}" ${browseFilters.sort===v?'selected':''}>${l}</option>`).join('')}
+          </select>
+        </div>
+        <div class="prop-grid" id="browseGrid"></div>
+      </div>
+    </div>
+  </div></section>`;
+};
+function filteredProps(){
+  let out=PROPS.filter(p=>{
+    const f=browseFilters;
+    if(f.q&&!(p.title+p.city+p.country+p.type).toLowerCase().includes(f.q.toLowerCase()))return false;
+    if(f.country&&p.country!==f.country)return false;
+    if(f.type&&p.type!==f.type)return false;
+    if(f.price&&+f.price<150&&p.ticket>+f.price)return false;
+    if(f.value&&+f.value<9000000&&p.value>+f.value)return false;
+    if(f.beds&&p.beds<+f.beds)return false;
+    if(f.baths&&p.baths<+f.baths)return false;
+    if(f.drawBy&&new Date(p.draw)>new Date(f.drawBy))return false;
+    if(f.remaining==='90'&&p.sold/p.max<.9)return false;
+    if(f.remaining==='75'&&p.sold/p.max<.75)return false;
+    if(f.remaining==='0'&&p.sold/p.max>=.75)return false;
+    return true;
+  });
+  const s=browseFilters.sort;
+  if(s==='ending')out.sort((a,b)=>new Date(a.draw)-new Date(b.draw));
+  if(s==='priceAsc')out.sort((a,b)=>a.ticket-b.ticket);
+  if(s==='priceDesc')out.sort((a,b)=>b.ticket-a.ticket);
+  if(s==='valueDesc')out.sort((a,b)=>b.value-a.value);
+  if(s==='pct')out.sort((a,b)=>b.sold/b.max-a.sold/a.max);
+  if(s==='featured')out.sort((a,b)=>(b.featured?1:0)-(a.featured?1:0));
+  return out;
+}
+function drawBrowse(){
+  const out=filteredProps();
+  $('#resultCount').innerHTML=`<b>${out.length}</b> propert${out.length===1?'y':'ies'} match your filters`;
+  $('#browseGrid').innerHTML=out.length?out.map(propCard).join(''):`<div class="empty-state" style="grid-column:1/-1"><div class="es-ico">🔍</div><b>No properties match those filters.</b><p class="mt1">Try widening the ticket price or removing a filter.</p></div>`;
+  observeReveals();animateBars();
+}
+function setFilter(k,v){browseFilters[k]=v;if(k==='q'){drawBrowse()}else if(['sort','price','value','drawBy','remaining','country'].includes(k)){drawBrowse()}else{render()}}
+function resetFilters(){Object.keys(browseFilters).forEach(k=>browseFilters[k]=k==='sort'?'featured':'');render()}
+function saveSearch(){
+  const f=browseFilters;const parts=[f.type,f.country,f.price&&f.price<150?'≤$'+f.price:'',f.beds?f.beds+'+ bd':''].filter(Boolean);
+  state.savedSearches.push({name:parts.join(' · ')||'All properties',q:parts.join(' · ')||'No filters',results:filteredProps().length});
+  toast('Search saved — find it in your dashboard','💾');
+}
+function showMap(){
+  openModal(`<div class="modal-head"><h3>🗺 Property map <span class="tiny">(illustrative world view)</span></h3><button class="x-btn" onclick="closeModal()">✕</button></div>
+  <div class="modal-body"><div class="map-box" style="aspect-ratio:16/9">
+    <svg viewBox="0 0 100 62" style="width:100%;height:100%">
+      <rect width="100" height="62" fill="#DCE9F0"/>
+      <g fill="#C2D4C4" stroke="#A8BFAB" stroke-width=".18">
+        <path d="M10 14 L26 10 30 16 28 24 32 30 26 40 20 44 16 36 12 26 Z"/><path d="M26 42 L32 40 36 48 32 58 28 56 26 48 Z"/>
+        <path d="M44 12 L54 9 58 14 54 20 48 22 44 18 Z"/><path d="M46 24 L56 22 60 30 56 42 50 48 46 38 44 30 Z"/>
+        <path d="M58 12 L78 8 88 14 84 24 76 28 68 26 62 20 Z"/><path d="M70 30 L80 28 84 36 78 42 72 38 Z"/>
+        <path d="M80 46 L90 44 92 52 84 56 80 52 Z"/>
+      </g>
+      ${PROPS.map(p=>`<circle cx="${p.mapX}" cy="${p.mapY*0.62}" r="1.1" fill="#C6A15B" stroke="#0A1628" stroke-width=".25" style="cursor:pointer" onclick="closeModal();go('property/${p.id}')"><title>${esc(p.title)} — ${money(p.ticket)}/entry</title></circle>`).join('')}
+    </svg>
+    ${filteredProps().slice(0,5).map(p=>`<div class="map-pin" style="left:${p.mapX}%;top:${p.mapY}%" onclick="closeModal();go('property/${p.id}')"><span class="pin-tag">${money(p.ticket)}</span></div>`).join('')}
+  </div><p class="tiny mt2">Gold pins are active drawings — click any pin to open the listing. A production build would use an interactive map SDK.</p></div>`,true);
+}
+PAGES._after.browse=drawBrowse;
+
+/* ================= PROPERTY DETAIL ================= */
+PAGES.property=(idStr)=>{
+  const p=PROPS[+idStr]||PROPS[0];
+  const pct=Math.round(p.sold/p.max*100);
+  const variants=[['dusk','Golden hour'],['day','Daylight'],['night','Evening'],['aerial','Drone view'],['plan','Floor plan']];
+  const fee=.08;
+  return `<section style="padding-top:36px"><div class="wrap">
+    <div class="tiny mb2"><a href="#/browse" style="color:var(--gold-deep);font-weight:600">← Back to browse</a> &nbsp;/&nbsp; ${esc(p.country)} / ${esc(p.city)}</div>
+    <div class="gallery" id="gal">
+      ${variants.map(([v],i)=>`<div class="slide ${i===0?'cur':''}" data-i="${i}">${art(p,v,1400,720)}</div>`).join('')}
+      <button class="g-nav g-prev" onclick="galStep(-1)">‹</button><button class="g-nav g-next" onclick="galStep(1)">›</button>
+      <div class="g-label"><span class="tag tag-dark" id="galLabel">Golden hour</span></div>
+      <div class="g-actions">
+        <button class="btn btn-ghost-light btn-sm" onclick="openTour(${p.id})">▶ Virtual tour</button>
+        <button class="fav-btn ${state.favorites.has(p.id)?'faved':''}" style="position:static" onclick="toggleFav(${p.id},this)">${state.favorites.has(p.id)?'♥':'♡'}</button>
+      </div>
+      <div class="g-dots">${variants.map((_,i)=>`<i class="${i===0?'cur':''}" onclick="galGo(${i})"></i>`).join('')}</div>
+    </div>
+    <div class="g-thumbs">${variants.map(([v,l],i)=>`<div class="th ${i===0?'cur':''}" onclick="galGo(${i})" title="${l}">${art(p,v,260,160)}</div>`).join('')}</div>
+    <div class="detail-layout">
+      <div style="display:grid;gap:26px">
+        <div>
+          <div class="flex between" style="flex-wrap:wrap;gap:10px">
+            <div><div class="prop-loc">📍 ${esc(p.hood)} · ${esc(p.city)}, ${esc(p.country)}</div>
+            <h1 class="h-lg" style="margin-top:6px">${esc(p.title)}</h1></div>
+            <div class="flex"><button class="btn btn-ghost btn-sm" onclick="toggleCompare(${p.id})">⇄ Compare</button>
+            <button class="btn btn-ghost btn-sm" onclick="toast('Share link copied to clipboard (simulated)','🔗')">↗ Share</button></div>
+          </div>
+          <p class="lede mt2" style="max-width:none">${esc(p.desc)}</p>
+        </div>
+        <div class="detail-card"><h3 class="h-md mb2">Property details</h3>
+          <div class="spec-grid">
+            ${[['Bedrooms',p.beds],['Bathrooms',p.baths],['Interior',num(p.sqft)+' sqft'],['Lot size',p.lot],['Type',p.type],['Est. value',money(p.value)]].map(([k,v])=>`<div class="spec"><div class="v">${v}</div><div class="k">${k}</div></div>`).join('')}
+          </div>
+          <h3 class="h-md mt3 mb2">Amenities</h3>
+          <div class="amenities">${p.amen.map(a=>`<div class="amenity">${a}</div>`).join('')}</div>
+          <h3 class="h-md mt3 mb2">Neighborhood & schools</h3>
+          <p class="muted" style="font-size:.94rem">Located in <b>${esc(p.hood)}</b>, one of ${esc(p.city)}'s most sought-after addresses. Zoned for <b>${esc(p.school)}</b>. Walkable to dining, culture, and green space; full neighborhood report available in the data room.</p>
+          <div class="badge-strip mt2">
+            <span class="t-badge"><i>🏫</i> ${esc(p.school)}</span><span class="t-badge"><i>🚶</i> Walk Score 8${p.id%2+1}</span><span class="t-badge"><i>🌳</i> Parks nearby</span>
+          </div>
+        </div>
+        <div class="detail-card"><h3 class="h-md mb2">Drawing information</h3>
+          <div class="spec-grid">
+            ${[['Property value',money(p.value)],['Ticket price',money(p.ticket)],['Maximum tickets',num(p.max)],['Tickets sold',num(p.sold)],['Drawing date',fmtDate(p.draw)],['Entrants so far',num(p.entrants)]].map(([k,v])=>`<div class="spec"><div class="v" style="font-size:1.05rem">${v}</div><div class="k">${k}</div></div>`).join('')}
+          </div>
+          <div class="mt2">${progressHTML(p)}</div>
+          <div class="mt3" style="background:var(--cream);border-radius:12px;padding:18px 20px">
+            <div class="flex between" style="flex-wrap:wrap;gap:8px"><b>🎯 Odds calculator</b><span class="tiny">Your odds scale with your entries</span></div>
+            <input type="range" min="1" max="100" value="5" style="margin-top:10px" oninput="oddsCalc(this.value,${p.max},${p.ticket})">
+            <div class="flex between mt1" style="flex-wrap:wrap"><span id="oddsQty"><b>5</b> entries · <b>${money(5*p.ticket)}</b></span><span class="gold" style="font-weight:700" id="oddsOut">${odds(5,p.max)}</span></div>
+          </div>
+          <div class="mt2 tiny">Campaign rule: <b>${['Draw anyway at deadline','Extend once (≤60 days)','Full refund if unsold'][p.id%3]}</b> · Escrowed with Meridian Trust · Audited by Halloran & Reeve LLP</div>
+        </div>
+        <div class="detail-card"><h3 class="h-md mb2">Location</h3>
+          <div class="map-box" style="aspect-ratio:16/7">
+            <svg viewBox="0 0 100 44" style="width:100%;height:100%"><rect width="100" height="44" fill="#DCE9F0"/>
+              <path d="M0 30 Q 20 24 40 30 T 100 26 L 100 44 L 0 44 Z" fill="#C6D8E4"/>
+              <g stroke="#fff" stroke-width="1.4" opacity=".9"><path d="M10 8 L90 12"/><path d="M14 40 L86 4"/><path d="M50 0 L46 44"/></g>
+              <g stroke="#E8E4D8" stroke-width=".7"><path d="M0 16 L100 20"/><path d="M22 0 L28 44"/><path d="M70 0 L64 44"/></g>
+            </svg>
+            <div class="map-pin" style="left:50%;top:42%"><span class="pin-tag">◆ ${esc(p.title.split(' ')[0])}</span></div>
+          </div>
+          <p class="tiny mt2">Exact address disclosed to verified entrants and released publicly after the drawing.</p>
+        </div>
+      </div>
+      <aside class="buy-box">
+        <div class="flex between"><span class="tag tag-gold">${pct>=80?'Almost sold out':'Active drawing'}</span><span class="tiny" style="color:rgba(255,255,255,.5)">ID DRW-${2600+p.id}</span></div>
+        <h3 class="serif" style="font-size:1.7rem;margin:14px 0 2px">${money(p.ticket)} <span style="font-size:.95rem;color:rgba(255,255,255,.55);font-family:var(--sans)">per entry</span></h3>
+        <div class="tiny" style="color:rgba(255,255,255,.55)">for a ${money(p.value)} property</div>
+        <div class="mt2" style="font-size:.8rem;color:rgba(255,255,255,.6);letter-spacing:.1em;text-transform:uppercase;text-align:center">Drawing closes in</div>
+        ${countdownHTML(p.draw,'buy')}
+        <div class="qty-ctrl"><button onclick="qtyStep(-1,${p.ticket},${p.max})">−</button><input id="qtyIn" type="number" value="5" min="1" max="500" oninput="qtySync(${p.ticket},${p.max})"><button onclick="qtyStep(1,${p.ticket},${p.max})">+</button></div>
+        <div class="qty-quick">${[1,5,10,25,50].map(n=>`<button onclick="$('#qtyIn').value=${n};qtySync(${p.ticket},${p.max})">${n}</button>`).join('')}</div>
+        <div class="row"><span>Entries</span><b id="sumQty">5</b></div>
+        <div class="row"><span>Total cost</span><b id="sumCost">${money(5*p.ticket)}</b></div>
+        <div class="odds-pill"><div>Your winning odds</div><b id="sumOdds">${odds(5,p.max)}</b></div>
+        <button class="btn btn-gold btn-block btn-lg" onclick="startPurchase(${p.id})">Buy entries →</button>
+        <div class="tiny center mt2" style="color:rgba(255,255,255,.5)">🛡 Funds held in escrow · Simulated — no real payment</div>
+      </aside>
+    </div>
+  </div></section>`;
+};
+let galIdx=0;
+function galGo(i){
+  const slides=$$('#gal .slide'),dots=$$('#gal .g-dots i'),ths=$$('.g-thumbs .th');
+  galIdx=(i+slides.length)%slides.length;
+  slides.forEach((s,j)=>s.classList.toggle('cur',j===galIdx));
+  dots.forEach((d,j)=>d.classList.toggle('cur',j===galIdx));
+  ths.forEach((t,j)=>t.classList.toggle('cur',j===galIdx));
+  $('#galLabel').textContent=['Golden hour','Daylight','Evening','Drone view','Floor plan'][galIdx];
+}
+function galStep(d){galGo(galIdx+d)}
+PAGES._after.property=()=>{galIdx=0};
+function oddsCalc(v,max,ticket){$('#oddsQty').innerHTML=`<b>${v}</b> entries · <b>${money(v*ticket)}</b>`;$('#oddsOut').textContent=odds(+v,max)}
+function qtyStep(d,ticket,max){const el=$('#qtyIn');el.value=Math.max(1,Math.min(500,+el.value+d));qtySync(ticket,max)}
+function qtySync(ticket,max){const q=Math.max(1,Math.min(500,+$('#qtyIn').value||1));$('#sumQty').textContent=q;$('#sumCost').textContent=money(q*ticket);$('#sumOdds').textContent=odds(q,max)}
+function openTour(id){
+  const p=PROPS[+id];
+  openModal(`<div class="modal-head"><h3>▶ Virtual tour — ${esc(p.title)}</h3><button class="x-btn" onclick="closeModal()">✕</button></div>
+  <div class="modal-body"><div style="border-radius:14px;overflow:hidden;position:relative;aspect-ratio:16/9;background:#000">
+    ${art(p,'day',900,506)}
+    <div style="position:absolute;inset:0;display:grid;place-items:center;background:rgba(6,13,26,.35)">
+      <div class="center" style="color:#fff"><div style="width:74px;height:74px;border-radius:50%;background:rgba(224,190,126,.92);display:grid;place-items:center;font-size:1.7rem;color:var(--navy-900);margin:0 auto;cursor:pointer;box-shadow:0 0 0 12px rgba(224,190,126,.25)" onclick="toast('Video playback is simulated in this prototype','🎬')">▶</div>
+      <p class="mt2" style="font-size:.9rem;opacity:.85">4K walkthrough · Drone footage · 360° rooms</p></div></div>
+  </div>
+  <div class="flex mt2" style="gap:8px;flex-wrap:wrap">${['Walkthrough (4:32)','Drone reel (1:58)','360° Primary suite','360° Kitchen','Neighborhood (2:41)'].map((c,i)=>`<button class="chip ${i===0?'on':''}" onclick="$$('.modal .chip').forEach(x=>x.classList.remove('on'));this.classList.add('on');toast('Loading ${c} (simulated)','🎬')">${c}</button>`).join('')}</div></div>`,true);
+}
+
+/* ================= PURCHASE FLOW ================= */
+function startPurchase(pid){
+  const p=PROPS[pid];
+  const q=Math.max(1,Math.min(500,+($('#qtyIn')?.value||5)));
+  if(!state.user){
+    openModal(`<div class="modal-head"><h3>Sign in to enter</h3><button class="x-btn" onclick="closeModal()">✕</button></div>
+      <div class="modal-body center"><div style="font-size:2.4rem">🔐</div><p class="mt2 muted">Create a free account (30 seconds, simulated) to buy entries and track your drawings.</p>
+      <div class="flex mt3" style="justify-content:center"><a class="btn btn-gold" href="#/register" onclick="closeModal()">Create account</a><a class="btn btn-ghost" href="#/login" onclick="closeModal()">Sign in</a></div></div>`);
+    return;
+  }
+  const cost=q*p.ticket;
+  openModal(`<div class="modal-head"><h3>Confirm your entries</h3><button class="x-btn" onclick="closeModal()">✕</button></div>
+  <div class="modal-body">
+    <div class="flex" style="gap:16px"><div style="width:120px;border-radius:10px;overflow:hidden;flex-shrink:0">${art(p,'dusk',240,150)}</div>
+      <div><b class="serif" style="font-size:1.1rem">${esc(p.title)}</b><div class="tiny">${esc(p.city)}, ${esc(p.country)} · draws ${fmtDate(p.draw)}</div></div></div>
+    <div class="mt3" style="background:var(--cream);border-radius:12px;padding:16px 20px">
+      ${[['Entries',q],['Price per entry',money(p.ticket)],['Total',money(cost)],['Wallet balance',money(state.balance)],['Your odds after purchase',odds(q,p.max)]].map(([k,v],i)=>`<div class="flex between" style="padding:6px 0;${i===2?'font-weight:700;border-top:1px dashed var(--line);':''}"><span class="${i===2?'':'muted'}">${k}</span><span>${v}</span></div>`).join('')}
+    </div>
+    ${state.balance<cost?`<p class="mt2" style="color:var(--crit);font-size:.88rem">⚠ Balance too low — this demo will top up your wallet automatically.</p>`:''}
+    <p class="tiny mt2">By confirming you agree to the drawing rules for DRW-${2600+p.id}. Funds are held in escrow until the drawing completes. <b>Simulated — no real payment occurs.</b></p>
+    <button class="btn btn-gold btn-block btn-lg mt2" onclick="executePurchase(${pid},${q})">Confirm purchase — ${money(cost)}</button>
+  </div>`);
+}
+function executePurchase(pid,q){
+  const p=PROPS[pid];const cost=q*p.ticket;
+  if(state.balance<cost)state.balance=cost+1500;
+  openModal(`<div class="modal-head"><h3>Generating your tickets…</h3><button class="x-btn" onclick="closeModal()">✕</button></div>
+  <div class="modal-body"><div id="ticketStream" style="display:grid;gap:10px"></div>
+  <div class="center mt3" id="purchaseDone" style="opacity:0;transition:.5s">
+    <div style="font-size:2rem">🎉</div><b>You're in the drawing!</b>
+    <p class="tiny mt1">Entries recorded to the public audit log · Confirmation sent to ${esc(state.user.email)}</p>
+    <div class="flex mt2" style="justify-content:center"><button class="btn btn-navy btn-sm" onclick="closeModal();go('dashboard')">View my entries</button><button class="btn btn-ghost btn-sm" onclick="closeModal()">Keep browsing</button></div>
+  </div></div>`);
+  const r=rng(Date.now?pid*7717+q*131+7:1);
+  const entry=mkEntry(p,Math.min(q,500),'2026-07-02');
+  const shown=Math.min(q,6);
+  entry.tickets.slice(0,shown).forEach((tid,i)=>{
+    setTimeout(()=>{
+      const el=$('#ticketStream');if(!el)return;
+      el.insertAdjacentHTML('beforeend',`<div class="ticket"><div><div class="tid">${tid}</div><div class="tsub">${esc(p.title)}</div></div><div style="font-size:1.4rem">🎟️</div></div>`);
+    },350*i+200);
+  });
+  setTimeout(()=>{
+    const el=$('#ticketStream');
+    if(el&&q>shown)el.insertAdjacentHTML('beforeend',`<div class="tiny center">…and ${q-shown} more tickets issued</div>`);
+    state.balance-=cost;
+    p.sold=Math.min(p.max,p.sold+q);p.entrants+=1;
+    state.entries.unshift(entry);
+    state.notifications.unshift({icon:'🎟️',text:`${q} entr${q>1?'ies':'y'} confirmed for ${p.title}.`,time:'now',unread:true});
+    const done=$('#purchaseDone');if(done)done.style.opacity=1;
+    confetti(60);renderChrome();
+  },350*shown+500);
+}
+
+/* ================= HOW IT WORKS ================= */
+PAGES['how-it-works']=()=>{
+  const buyer=[['Browse homes','Explore verified, escrowed properties across 34 countries. Every listing carries a third-party appraisal and title report.','🔎'],
+   ['Purchase entries','Buy from a single $20 entry. Each ticket gets a unique, auditable ID recorded to the public entry log.','🎟️'],
+   ['Participate in drawings','Watch the live, cryptographically verifiable drawing — or catch the replay. Independent auditors certify every draw.','🎲'],
+   ['Verify results','Re-compute the winning ticket yourself from the published commit–reveal seed. Math, not trust.','✅'],
+   ['Claim your property','Our concierge team handles title, taxes guidance, and keys — or take the 60% cash alternative.','🔑']];
+  const seller=[['List your home','Submit details and photos. We run the title search, lien check, and independent appraisal within 10 business days.','🏠'],
+   ['Set your goals','Choose target valuation, entry price, ticket count, and campaign duration. Our models suggest optimal pricing.','🎯'],
+   ['Market your property','Your listing reaches millions of members. Campaign analytics show views, conversion, and geographic demand daily.','📣'],
+   ['Complete the drawing','When entries sell out (or your deadline rule triggers), the audited drawing selects a winner live.','🎉'],
+   ['Transfer ownership','Escrow releases your proceeds as the deed transfers — typically 30 days after the draw. No showings. No chains.','🤝']];
+  const track=(title,items,accent)=>`<div class="panel reveal" style="padding:34px">
+    <span class="eyebrow">${title}</span>
+    <div class="mt3" style="display:grid;gap:0">${items.map(([t,d,ic],i)=>`
+      <div style="display:grid;grid-template-columns:52px 1fr;gap:18px;padding:18px 0;${i<items.length-1?'border-bottom:1px solid var(--line-2)':''}">
+        <div style="width:52px;height:52px;border-radius:50%;background:${accent};display:grid;place-items:center;font-size:1.3rem">${ic}</div>
+        <div><b style="font-size:1.05rem">${i+1}. ${t}</b><p class="muted mt1" style="font-size:.92rem">${d}</p></div>
+      </div>`).join('')}</div></div>`;
+  return `<section style="padding-top:52px"><div class="wrap">
+    <div class="sec-head center"><span class="eyebrow" style="justify-content:center">The process</span>
+      <h1 class="h-lg">Real estate. Reimagined.</h1>
+      <p class="lede" style="margin:14px auto 0">Transforming residential real estate ownership through transparent, regulated, community-powered property drawings.</p></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(330px,1fr))">
+      ${track('For buyers',buyer,'var(--gold-tint)')}
+      ${track('For sellers',seller,'var(--info-bg)')}
+    </div>
+    <div class="panel mt4" style="background:var(--navy-950);color:#fff;padding:44px;text-align:center">
+      <span class="eyebrow" style="color:var(--gold-bright);justify-content:center">The economics</span>
+      <h2 class="h-md mt2" style="color:#fff">Why the math works for everyone</h2>
+      <div class="grid mt3" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px">
+        ${[['Sellers net','103–109%','of appraised value on average, after the 8% platform fee'],['Buyers pay','$20–$150','per entry — with odds published on every listing before purchase'],['Winners receive','100%','of the property (or a 60% cash alternative), title-insured and transfer-managed'],['Every drawing','1 winner','selected from a sealed pool via commit–reveal randomness, independently audited']].map(([a,b,c])=>`<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:22px"><div class="tiny" style="color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.12em">${a}</div><div class="serif" style="font-size:2rem;color:var(--gold-bright);margin:6px 0">${b}</div><div style="font-size:.85rem;color:rgba(255,255,255,.7)">${c}</div></div>`).join('')}
+      </div>
+      <div class="flex mt3" style="justify-content:center"><a class="btn btn-gold" href="#/browse">Browse drawings</a><a class="btn btn-ghost-light" href="#/sell">List my home</a></div>
+    </div>
+  </div></section>`;
+};
+
+/* ================= WINNERS ================= */
+PAGES.winners=()=>`<section style="padding-top:52px"><div class="wrap">
+  <div class="sec-head center"><span class="eyebrow" style="justify-content:center">Winner stories</span>
+    <h1 class="h-lg">47 sets of keys handed over — and counting</h1>
+    <p class="lede" style="margin:14px auto 0">Every winner below was selected in a publicly verifiable drawing. Stories are illustrative for this prototype.</p></div>
+  <div class="grid" style="gap:30px">
+    ${WINNERS.map((w,i)=>{const proxy={id:80+i,title:w.won,type:w.type,scene:w.scene,sqft:2400};return `
+    <div class="winner-card reveal" style="${i%2?'direction:rtl':''}">
+      <div class="w-media" style="direction:ltr">${art(proxy,'dusk',700,520)}
+        <div style="position:absolute;top:16px;left:16px"><span class="tag tag-gold">WON ${w.date.toUpperCase()}</span></div>
+        <button style="position:absolute;bottom:14px;right:14px" class="btn btn-ghost-light btn-sm" onclick="toast('Winner films are simulated in this prototype','🎬')">▶ Watch their story</button></div>
+      <div class="w-body" style="direction:ltr">
+        <span class="eyebrow">${esc(w.won)}</span>
+        <p class="w-quote">“${esc(w.quote)}”</p>
+        <p class="muted" style="font-size:.92rem">${esc(w.story)}</p>
+        <div class="w-person"><div class="w-face" style="background:${w.color}">${w.name.split(' ').map(x=>x[0]).join('').slice(0,2)}</div>
+          <div><b>${esc(w.name)}</b><div class="tiny">Property value ${money(w.value)} · won with ${w.tickets} ticket${w.tickets>1?'s':''} (${money(w.spent)})</div></div></div>
+        <div class="badge-strip mt2"><span class="t-badge"><i>✅</i> Draw verified</span><span class="t-badge"><i>📜</i> Deed transferred</span></div>
+      </div>
+    </div>`}).join('')}
+  </div>
+  <div class="panel center mt4" style="padding:44px">
+    <h2 class="h-md">The next story could be yours</h2>
+    <p class="muted mt1">Drawings close every month. Entries start at $20.</p>
+    <a class="btn btn-gold btn-lg mt2" href="#/browse">Find your home →</a>
+  </div>
+</div></section>`;
+
+/* ================= TRANSPARENCY ================= */
+PAGES.transparency=()=>{
+  const records=[...Array(8)].map((_,i)=>{
+    const r=rng(i*401+13);const w=WINNERS[i%WINNERS.length];
+    return {id:'DRW-'+(2551+i),prop:w.won,date:['Jun 21, 2026','Jun 07, 2026','May 24, 2026','May 12, 2026','Apr 30, 2026','Apr 16, 2026','Apr 02, 2026','Mar 20, 2026'][i],
+      seed:(Math.floor(r()*16**8)).toString(16).padStart(8,'0')+'…'+(Math.floor(r()*16**4)).toString(16),
+      entries:num(Math.floor(r()*40000+12000)),ticket:'HJ-2026-'+Math.floor(r()*9e5+1e5)+'-'+String.fromCharCode(65+Math.floor(r()*26))+String.fromCharCode(65+Math.floor(r()*26)),auditor:i%2?'Halloran & Reeve LLP':'Veritas Draw Assurance'};
+  });
+  return `<section style="padding-top:52px"><div class="wrap">
+    <div class="sec-head center"><span class="eyebrow" style="justify-content:center">Trust center</span>
+      <h1 class="h-lg">Transparency isn't a feature.<br>It's the product.</h1>
+      <p class="lede" style="margin:14px auto 0">Every entry, every drawing, every transfer — recorded, auditable, and verifiable by anyone.</p></div>
+    <div class="badge-strip mb3" style="justify-content:center">
+      ${[['🛡','SOC 2 Type II'],['🔒','256-bit encryption'],['🏦','Segregated escrow'],['🧾','Licensed trustee'],['🎲','Commit–reveal RNG'],['🪪','KYC / AML verified'],['⚖️','Compliance monitored']].map(([i,t])=>`<span class="t-badge"><i>${i}</i>${t}</span>`).join('')}
+    </div>
+    <div class="trust-grid">
+      ${[['🔍','Independent auditing','Every drawing is certified by an external audit firm that verifies the entry pool, the random seed, and the winning ticket before results publish.'],
+        ['🎲','Drawing verification','We commit to a hashed seed before the draw and reveal it after. Anyone can re-compute the winning ticket — the math is public.'],
+        ['🏦','Escrow procedures','Entry funds and property deeds sit with a regulated trustee for the entire campaign. HomeJackpot never touches either.'],
+        ['🪪','Identity verification','Sellers pass title, lien, and ownership checks. Winners pass KYC before transfer. Bots and duplicates are filtered continuously.'],
+        ['🚨','Fraud prevention','Velocity limits, device fingerprinting, and anomaly detection guard the entry pool. Suspicious entries are quarantined and refunded.'],
+        ['⚖️','Compliance monitoring','Campaigns run only in permitted jurisdictions, with per-region rules enforced automatically at checkout.']]
+        .map(([i,t,d])=>`<div class="trust-card reveal"><div class="trust-icon">${i}</div><h3 class="h-md" style="font-size:1.15rem">${t}</h3><p class="muted mt1" style="font-size:.9rem">${d}</p></div>`).join('')}
+    </div>
+    <div class="panel mt4">
+      <div class="flex between" style="flex-wrap:wrap;gap:10px"><h3>📜 Public drawing records</h3><button class="btn btn-ghost btn-sm" onclick="toast('Full audit archive would download as CSV in production','⬇')">⬇ Export archive</button></div>
+      <div style="overflow-x:auto"><table class="table">
+        <thead><tr><th>Drawing</th><th>Property</th><th>Date</th><th>Entries</th><th>Revealed seed</th><th>Winning ticket</th><th>Auditor</th><th></th></tr></thead>
+        <tbody>${records.map(r=>`<tr><td><b>${r.id}</b></td><td>${esc(r.prop)}</td><td>${r.date}</td><td class="tabular">${r.entries}</td><td style="font-family:monospace;font-size:.78rem">${r.seed}</td><td style="font-family:monospace;font-size:.78rem">${r.ticket}</td><td>${r.auditor}</td>
+          <td><button class="btn btn-ghost btn-sm" onclick="verifyDraw('${r.id}','${r.ticket}')">Verify</button></td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>
+  </div></section>`;
+};
+function verifyDraw(id,ticket){
+  openModal(`<div class="modal-head"><h3>🔐 Verifying ${id}</h3><button class="x-btn" onclick="closeModal()">✕</button></div>
+  <div class="modal-body"><div id="verifySteps" style="display:grid;gap:12px;font-size:.9rem"></div></div>`);
+  const steps=['Fetching sealed entry manifest…','Checking committed seed hash (SHA-256)…','Re-deriving randomness from revealed seed…','Mapping draw index to entry pool…',`Result: winning ticket <b style="font-family:monospace">${ticket}</b> ✓ matches published record`];
+  steps.forEach((s,i)=>setTimeout(()=>{
+    const el=$('#verifySteps');if(!el)return;
+    el.insertAdjacentHTML('beforeend',`<div class="flex" style="animation:feedIn .4s"><span style="color:var(--good);font-weight:700">${i===steps.length-1?'✅':'✓'}</span><span>${s}</span></div>`);
+    if(i===steps.length-1)toast('Drawing independently re-verified','🔐');
+  },i*650+300));
+}
+
+/* ================= FAQ ================= */
+PAGES.faq=()=>`<section style="padding-top:52px"><div class="wrap" style="max-width:860px">
+  <div class="sec-head center"><span class="eyebrow" style="justify-content:center">Support</span><h1 class="h-lg">Frequently asked questions</h1></div>
+  ${FAQS.map(([q,a],i)=>`<div class="faq-item" id="faq${i}">
+    <button class="faq-q" onclick="$('#faq${i}').classList.toggle('open')">${q}<span class="car">＋</span></button>
+    <div class="faq-a"><div>${a}</div></div></div>`).join('')}
+  <div class="panel center mt4"><h3>Still curious?</h3><p class="muted mt1">Our (simulated) concierge team answers within one business day.</p>
+  <a class="btn btn-navy mt2" href="#/contact">Contact support →</a></div>
+</div></section>`;
+
+/* ================= ABOUT ================= */
+PAGES.about=()=>`<section style="padding-top:52px"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Our story</span><h1 class="h-lg">Ownership shouldn't require a fortune.<br>Just a little luck — and total fairness.</h1></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+    <div class="panel reveal"><h3>The problem</h3><p class="muted mt1" style="font-size:.94rem">A generation is locked out of home ownership: prices outpace wages 4-to-1 in major cities, while sellers wait months and surrender 6% to intermediaries. The market is illiquid for sellers and unreachable for buyers.</p></div>
+    <div class="panel reveal"><h3>Our answer</h3><p class="muted mt1" style="font-size:.94rem">${BRAND.name} fractionalizes the *chance* of ownership instead of the asset. Sellers get fast, above-appraisal liquidity from thousands of small entries; one buyer gets keys for the price of dinner; every step is escrowed and audited.</p></div>
+    <div class="panel reveal"><h3>Where we're going</h3><p class="muted mt1" style="font-size:.94rem">From 34 countries to a global standard for transparent property drawings — with regulators, auditors, and title partners built into the rails, not bolted on.</p></div>
+  </div>
+  <div class="panel mt4" style="padding:40px">
+    <div class="flex between mb3" style="flex-wrap:wrap"><h3>Leadership</h3><span class="tiny">Illustrative team for this prototype</span></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">
+      ${[['Adaeze Nwosu','Co-founder & CEO','Ex-Zillow product lead','#B96A4B'],['Marcus Feld','Co-founder & CTO','Built lottery-grade RNG systems','#4B7BB9'],['Ines Robledo','Chief Compliance Officer','Former gaming-commission counsel','#57855C'],['Tom Aoyama','Head of Escrow & Title','20 yrs in title insurance','#8A5BB0']].map(([n,r,b,c])=>`
+      <div class="center"><div class="w-face" style="background:${c};width:76px;height:76px;font-size:1.5rem;margin:0 auto 12px">${n.split(' ').map(x=>x[0]).join('')}</div><b>${n}</b><div class="tiny gold" style="font-weight:700">${r}</div><div class="tiny mt1">${b}</div></div>`).join('')}
+    </div>
+  </div>
+  <div class="stats-band mt4" style="border-radius:var(--rad-lg);overflow:hidden"><div class="stats-grid" style="padding:38px 30px">
+    <div class="stat"><div class="num" data-count="2024">0</div><div class="lbl">Founded</div></div>
+    <div class="stat"><div class="num" data-count="112">0</div><div class="lbl">Team members</div></div>
+    <div class="stat"><div class="num" data-count="34">0</div><div class="lbl">Countries</div></div>
+    <div class="stat"><div class="num" data-count="47">0</div><div class="lbl">Homes awarded</div></div>
+    <div class="stat"><div class="num" data-count="98" data-suf="%">0</div><div class="lbl">Member satisfaction</div></div>
+  </div></div>
+</div></section>`;
+
+/* ================= CONTACT ================= */
+PAGES.contact=()=>`<section style="padding-top:52px"><div class="wrap" style="max-width:1000px">
+  <div class="sec-head center"><span class="eyebrow" style="justify-content:center">Contact</span><h1 class="h-lg">Talk to a human</h1></div>
+  <div class="grid" style="grid-template-columns:1fr 1.3fr;gap:30px" id="contactGrid">
+    <div style="display:grid;gap:16px;align-content:start">
+      ${[['💬','Live chat','Average response: 90 seconds','Start chat'],['📞','Concierge line','+1 (888) 555-0147 · 24/7','Call now'],['✉️','Email','support@'+BRAND.domain,'Write to us'],['🏛','Press & regulators','governance@'+BRAND.domain,'Reach the desk']].map(([i,t,d,b])=>`
+      <div class="panel flex between"><div class="flex"><div class="trust-icon" style="margin:0;width:44px;height:44px;font-size:1.1rem">${i}</div><div><b>${t}</b><div class="tiny">${d}</div></div></div><button class="btn btn-ghost btn-sm" onclick="toast('${t} is simulated in this prototype','${i}')">${b}</button></div>`).join('')}
+    </div>
+    <div class="panel"><h3 class="mb2">Send a message</h3>
+      <div class="form-grid">
+        <div class="fld"><label>Full name</label><input class="input" id="cName" placeholder="Jane Buyer"></div>
+        <div class="fld"><label>Email</label><input class="input" id="cEmail" placeholder="jane@example.com"></div>
+        <div class="fld full"><label>Topic</label><select><option>Buying entries</option><option>Selling my property</option><option>Verifying a drawing</option><option>Press / partnership</option><option>Something else</option></select></div>
+        <div class="fld full"><label>Message</label><textarea id="cMsg" placeholder="How can we help?"></textarea></div>
+      </div>
+      <button class="btn btn-gold btn-block mt2" onclick="if(!$('#cName').value||!$('#cMsg').value){toast('Add your name and a message first','✍️')}else{toast('Message sent — ticket #SUP-'+Math.floor(Math.random()*9000+1000)+' created (simulated)','✅');$('#cName').value='';$('#cMsg').value=''}">Send message →</button>
+    </div>
+  </div>
+</div></section>`;
+PAGES._after.contact=()=>{const g=$('#contactGrid');const mq=()=>g.style.gridTemplateColumns=innerWidth<900?'1fr':'1fr 1.3fr';mq();addEventListener('resize',mq)};
+
+/* ================= AUTH ================= */
+function authArt(){return `<div class="auth-art">${art(PROPS[12],'dusk',900,1100)}<div class="aa-txt"><span class="eyebrow" style="color:var(--gold-bright)">Member stories</span><p class="w-quote" style="color:#fff;font-size:1.3rem">“One ticket. Twenty dollars. A cottage by the sea.”</p><b>— Sofia L., won June 2025</b></div></div>`}
+PAGES.login=()=>`<div class="auth-wrap">${authArt()}
+  <div class="auth-form"><div>
+    <span class="eyebrow">Welcome back</span><h1 class="h-md mt1 mb3">Sign in to ${BRAND.name}</h1>
+    <div class="fld mb2"><label>Email</label><input class="input" id="liEmail" value="dee@trafficknights.com"></div>
+    <div class="fld mb2"><label>Password</label><input class="input" type="password" id="liPass" value="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <div class="flex between mb2" style="font-size:.85rem"><label class="flex" style="gap:7px"><input type="checkbox" checked style="accent-color:var(--gold-deep)">Remember me</label><a class="gold" style="font-weight:600" onclick="toast('Password reset email sent (simulated)','✉️')">Forgot password?</a></div>
+    <button class="btn btn-gold btn-block btn-lg" onclick="doLogin()">Sign in →</button>
+    <div class="divider">or continue with</div>
+    <div class="flex" style="gap:10px">${['Google','Apple','Passkey'].map(s=>`<button class="btn btn-ghost btn-sm" style="flex:1" onclick="doLogin()">${s}</button>`).join('')}</div>
+    <p class="tiny center mt3">New here? <a href="#/register" class="gold" style="font-weight:700">Create a free account</a> · Demo: any credentials work</p>
+  </div></div></div>`;
+PAGES.register=()=>`<div class="auth-wrap">${authArt()}
+  <div class="auth-form"><div>
+    <span class="eyebrow">Join ${num(287412)} members</span><h1 class="h-md mt1 mb3">Create your account</h1>
+    <div class="form-grid mb2"><div class="fld"><label>First name</label><input class="input" id="regFirst" placeholder="Dee"></div>
+    <div class="fld"><label>Last name</label><input class="input" id="regLast" placeholder="Knight"></div></div>
+    <div class="fld mb2"><label>Email</label><input class="input" id="regEmail" placeholder="you@example.com" value="dee@trafficknights.com"></div>
+    <div class="fld mb2"><label>I want to…</label><select id="regRole"><option>Enter drawings (buyer)</option><option>Sell my property</option><option>Both</option></select></div>
+    <div class="fld mb2"><label>Password</label><input class="input" type="password" placeholder="8+ characters"></div>
+    <label class="flex mb2" style="gap:9px;font-size:.83rem;align-items:flex-start"><input type="checkbox" checked style="accent-color:var(--gold-deep);margin-top:4px"><span>I'm 18+, and I understand this is a <b>demonstration prototype</b> — no real drawings or payments occur.</span></label>
+    <button class="btn btn-gold btn-block btn-lg" onclick="doRegister()">Create account →</button>
+    <p class="tiny center mt3">Already a member? <a href="#/login" class="gold" style="font-weight:700">Sign in</a></p>
+  </div></div></div>`;
+function doLogin(){
+  const email=$('#liEmail')?.value||'dee@trafficknights.com';
+  seedUser('Dee Knight',email,'Both');
+  toast('Welcome back, Dee — identity verified','👋');go('dashboard');
+}
+function doRegister(){
+  const f=$('#regFirst')?.value||'Dee',l=$('#regLast')?.value||'Knight';
+  seedUser(f+' '+l,$('#regEmail')?.value||'dee@trafficknights.com',$('#regRole')?.value||'Both');
+  confetti(40);toast('Account created — 2 welcome entries credited','🎉');go('dashboard');
+}
+function requireUser(){if(!state.user){seedUser('Dee Knight','dee@trafficknights.com','Both');toast('Demo account signed in automatically','👤')}}
+
+/* ================= DASH SHELL ================= */
+function dashShell(active,content){
+  requireUser();
+  const links=[['dashboard','📊','Buyer dashboard'],['tickets','🎟️','Ticket history'],['wallet','💳','Wallet'],['favorites','❤️','Favorites'],['sep'],['seller','🏠','Seller dashboard'],['listings','🗂','My listings'],['sell-wizard','＋','List a property'],['sep'],['referral','🎁','Referral & rewards'],['settings','⚙️','Settings']];
+  return `<div class="wrap dash-layout">
+    <aside class="dash-nav">${links.map(l=>l[0]==='sep'?'<div class="dn-sep"></div>':`<a href="#/${l[0]}" class="${active===l[0]?'active':''}"><span>${l[1]}</span>${l[2]}</a>`).join('')}
+      <div class="dn-sep"></div><a onclick="state.user=null;toast('Signed out','👋');go('')" style="cursor:pointer"><span>↪</span>Sign out</a></aside>
+    <div style="display:grid;gap:24px;align-content:start">${content}</div>
+  </div>`;
+}
+
+/* ================= BUYER DASHBOARD ================= */
+PAGES.dashboard=()=>{
+  requireUser();
+  const active=state.entries.filter(e=>!e.closed);
+  const totTix=active.reduce((a,e)=>a+e.qty,0);
+  const spent=state.entries.reduce((a,e)=>a+e.cost,0);
+  const bestOdds=active.length?active.map(e=>({e,o:e.qty/e.max})).sort((a,b)=>b.o-a.o)[0]:null;
+  const upcoming=[...active].sort((a,b)=>new Date(a.draw)-new Date(b.draw));
+  return dashShell('dashboard',`
+    <div class="flex between" style="flex-wrap:wrap;gap:12px"><div><span class="eyebrow">Buyer dashboard</span><h1 class="h-md">Good afternoon, ${esc(state.user.name.split(' ')[0])} 👋</h1></div>
+      <span class="pill pill-navy">★ ${state.user.tier} tier member</span></div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="k">Active entries</div><div class="v">${totTix}</div><div class="d up">across ${active.length} drawings</div></div>
+      <div class="kpi"><div class="k">Wallet balance</div><div class="v">${money(state.balance)}</div><div class="d"><a class="gold" href="#/wallet" style="font-weight:600">Top up →</a></div></div>
+      <div class="kpi"><div class="k">Lifetime spent</div><div class="v">${money(spent)}</div><div class="d">${state.entries.length} purchases</div></div>
+      <div class="kpi"><div class="k">Best current odds</div><div class="v">${bestOdds?odds(bestOdds.e.qty,bestOdds.e.max):'—'}</div><div class="d">${bestOdds?esc(bestOdds.e.title.split(' ').slice(0,2).join(' ')):''}</div></div>
+    </div>
+    <div class="panel"><div class="flex between mb2" style="flex-wrap:wrap"><h3>⏰ Upcoming drawings you're in</h3><a class="btn btn-ghost btn-sm" href="#/browse">Enter more →</a></div>
+      ${upcoming.length?`<div style="overflow-x:auto"><table class="table"><thead><tr><th>Property</th><th>Your entries</th><th>Your odds</th><th>Drawing</th><th>Status</th><th></th></tr></thead><tbody>
+      ${upcoming.map(e=>{const p=PROPS[e.pid];const d=daysUntil(e.draw);return `<tr>
+        <td><b>${esc(e.title)}</b><div class="tiny">${p?esc(p.city+', '+p.country):''}</div></td>
+        <td class="tabular"><b>${e.qty}</b> <span class="tiny">(${money(e.cost)})</span></td>
+        <td class="gold" style="font-weight:700">${odds(e.qty,e.max)}</td>
+        <td>${fmtDate(e.draw)}<div class="tiny">${d} days</div></td>
+        <td>${d<70?'<span class="pill pill-warn">Closing soon</span>':'<span class="pill pill-good">Active</span>'}</td>
+        <td>${p?`<button class="btn btn-ghost btn-sm" onclick="go('draw/${p.id}')">Watch draw</button>`:''}</td></tr>`}).join('')}
+      </tbody></table></div>`:`<div class="empty-state"><div class="es-ico">🎟️</div><b>No active entries yet.</b><p class="mt1">Browse drawings and pick your future front door.</p></div>`}
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+      <div class="panel"><h3>📈 Win probability overview</h3>
+        <div class="bar-list mt2">${active.map(e=>{const pct=Math.min(100,e.qty/e.max*100*400);return `<div class="bl-row"><span title="${esc(e.title)}">${esc(e.title.split(' ').slice(0,2).join(' '))}</span><div class="bl-bar"><i style="width:0" data-w="${Math.max(4,pct)}%"></i></div><span class="bl-val">${odds(e.qty,e.max)}</span></div>`}).join('')}</div>
+        <p class="tiny mt2">Bar length compares your relative odds across drawings (illustrative scale).</p></div>
+      <div class="panel"><h3>💾 Saved searches</h3>
+        ${state.savedSearches.map(s=>`<div class="flex between" style="padding:11px 0;border-bottom:1px solid var(--line-2)"><div><b style="font-size:.92rem">${esc(s.name)}</b><div class="tiny">${esc(s.q)}</div></div><button class="btn btn-ghost btn-sm" onclick="go('browse')">${s.results} results</button></div>`).join('')}
+        <h3 class="mt3">🔔 Notifications</h3>
+        ${state.notifications.slice(0,3).map(n=>`<div class="feed-item"><div class="feed-ico">${n.icon}</div><div style="font-size:.86rem">${n.text}<div class="tiny">${n.time}</div></div></div>`).join('')}
+      </div>
+    </div>
+    <div class="panel"><div class="flex between mb2"><h3>❤️ Favorite properties</h3><a class="btn btn-ghost btn-sm" href="#/favorites">View all</a></div>
+      <div class="prop-grid">${[...state.favorites].slice(0,3).map(id=>propCard(PROPS[id])).join('')||'<p class="muted">No favorites yet — tap the ♡ on any property.</p>'}</div></div>
+  `);
+};
+PAGES.favorites=()=>dashShell('favorites',`
+  <span class="eyebrow">Saved homes</span><h1 class="h-md">Your favorites (${state.favorites.size})</h1>
+  ${state.favorites.size?`<div class="prop-grid">${[...state.favorites].map(id=>propCard(PROPS[id])).join('')}</div>`
+  :`<div class="panel empty-state"><div class="es-ico">💛</div><b>Nothing saved yet.</b><p class="mt1">Tap the heart on any listing to build your shortlist.</p><a class="btn btn-gold mt2" href="#/browse">Browse properties</a></div>`}`);
+
+/* ================= TICKET HISTORY ================= */
+PAGES.tickets=()=>{
+  requireUser();
+  return dashShell('tickets',`
+    <span class="eyebrow">Records</span><h1 class="h-md">Ticket history</h1>
+    ${state.entries.map(e=>{const p=PROPS[e.pid];return `<div class="panel">
+      <div class="flex between" style="flex-wrap:wrap;gap:10px">
+        <div><b class="serif" style="font-size:1.1rem">${esc(e.title)}</b>
+          <div class="tiny">Purchased ${fmtDate(e.date)} · ${e.qty} entries · ${money(e.cost)} · draws ${fmtDate(e.draw)}</div></div>
+        ${e.closed?`<span class="pill pill-crit">${e.result}</span>`:`<span class="pill pill-good">In drawing</span>`}
+      </div>
+      <div class="mt2" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px">
+        ${e.tickets.slice(0,4).map(t=>`<div class="ticket" style="animation:none"><div><div class="tid" style="font-size:.9rem">${t}</div><div class="tsub">${e.closed?'Archived':'Sealed in pool'}</div></div>🎟️</div>`).join('')}
+        ${e.qty>4?`<div class="flex" style="justify-content:center" ><button class="btn btn-ghost btn-sm" onclick="toast('All ${e.qty} ticket IDs would be listed here','🎟️')">+ ${e.qty-4} more</button></div>`:''}
+      </div></div>`}).join('')}
+  `);
+};
+
+/* ================= WALLET ================= */
+PAGES.wallet=()=>{
+  requireUser();
+  const tx=[
+    ...state.entries.map(e=>({d:e.date,t:'Entry purchase — '+e.title,a:-e.cost,s:'Escrowed'})),
+    {d:'2026-06-20',t:'Wallet top-up (Visa •• 4417)',a:2000,s:'Cleared'},
+    {d:'2026-06-01',t:'Referral bonus — 2 friends joined',a:80,s:'Cleared'},
+    {d:'2026-05-30',t:'Refund — Napa Valley Estate (campaign 62% sold, refund rule)',a:320,s:'Refunded'},
+    {d:'2026-05-01',t:'Wallet top-up (bank transfer)',a:1500,s:'Cleared'}
+  ].sort((a,b)=>new Date(b.d)-new Date(a.d));
+  return dashShell('wallet',`
+    <span class="eyebrow">Funds</span><h1 class="h-md">Wallet</h1>
+    <div class="kpi-row">
+      <div class="kpi" style="background:var(--navy-950);color:#fff;border-color:transparent"><div class="k" style="color:rgba(255,255,255,.5)">Available balance</div><div class="v" style="color:var(--gold-bright)">${money(state.balance)}</div><div class="d" style="color:rgba(255,255,255,.6)">Escrow-segregated · FDIC-insured partner (simulated)</div></div>
+      <div class="kpi"><div class="k">In escrow (active entries)</div><div class="v">${money(state.entries.filter(e=>!e.closed).reduce((a,e)=>a+e.cost,0))}</div><div class="d">Returned automatically if a campaign cancels</div></div>
+      <div class="kpi"><div class="k">Rewards earned</div><div class="v">$80</div><div class="d up">Gold tier · 1.5× referral bonus</div></div>
+    </div>
+    <div class="panel"><div class="flex between mb2" style="flex-wrap:wrap;gap:10px"><h3>Move money</h3>
+      <div class="flex"><button class="btn btn-gold btn-sm" onclick="walletAdd(500)">+ Add $500</button><button class="btn btn-ghost btn-sm" onclick="walletAdd(100)">+ $100</button><button class="btn btn-ghost btn-sm" onclick="toast('Withdrawal of available funds initiated (simulated)','🏦')">Withdraw</button></div></div>
+      <div class="flex" style="gap:10px;flex-wrap:wrap">${['Visa •• 4417','Mastercard •• 9032','Bank •• 7781 (ACH)'].map((m,i)=>`<span class="t-badge"><i>${['💳','💳','🏦'][i]}</i>${m}</span>`).join('')}<button class="chip" onclick="toast('Adding payment methods is disabled in this prototype','🔒')">＋ Add method</button></div>
+    </div>
+    <div class="panel"><h3 class="mb2">Transaction history</h3>
+      <div style="overflow-x:auto"><table class="table"><thead><tr><th>Date</th><th>Description</th><th>Amount</th><th>Status</th></tr></thead><tbody>
+        ${tx.map(x=>`<tr><td class="tabular">${fmtDate(x.d)}</td><td>${esc(x.t)}</td><td class="tabular" style="font-weight:700;color:${x.a<0?'var(--ink)':'var(--good)'}">${x.a<0?'−':'+'}${money(Math.abs(x.a))}</td><td><span class="pill ${x.s==='Escrowed'?'pill-info':x.s==='Refunded'?'pill-warn':'pill-good'}">${x.s}</span></td></tr>`).join('')}
+      </tbody></table></div></div>
+  `);
+};
+function walletAdd(n){state.balance+=n;toast(money(n)+' added to your wallet (simulated)','💳');render()}
+
+/* ================= SETTINGS ================= */
+PAGES.settings=()=>{
+  requireUser();
+  return dashShell('settings',`
+    <span class="eyebrow">Account</span><h1 class="h-md">Settings</h1>
+    <div class="panel"><h3 class="mb2">Profile</h3>
+      <div class="form-grid">
+        <div class="fld"><label>Full name</label><input class="input" value="${esc(state.user.name)}"></div>
+        <div class="fld"><label>Email</label><input class="input" value="${esc(state.user.email)}"></div>
+        <div class="fld"><label>Country of residence</label><select><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>Other</option></select></div>
+        <div class="fld"><label>Currency</label><select><option>USD $</option><option>EUR €</option><option>GBP £</option><option>AED د.إ</option></select></div>
+      </div>
+      <button class="btn btn-navy btn-sm mt2" onclick="toast('Profile saved','✅')">Save changes</button></div>
+    <div class="panel"><h3 class="mb2">Verification</h3>
+      <div class="badge-strip">
+        <span class="t-badge"><i>✅</i> Email verified</span><span class="t-badge"><i>✅</i> Identity (KYC) verified</span><span class="t-badge"><i>✅</i> Payment verified</span><span class="t-badge"><i>🕓</i> Accredited seller — pending</span>
+      </div></div>
+    <div class="panel"><h3 class="mb2">Notifications</h3>
+      ${[['Drawing reminders','Get notified 7 days, 24 hours, and 1 hour before drawings you’ve entered',true],['Price & inventory alerts','New listings matching saved searches; tickets running low',true],['Winner announcements','Results for drawings you entered',true],['Marketing & digest','Weekly roundup of notable new properties',false]].map(([t,d,on])=>`
+      <div class="flex between" style="padding:12px 0;border-bottom:1px solid var(--line-2)"><div><b style="font-size:.94rem">${t}</b><div class="tiny">${d}</div></div>
+        <label style="position:relative;width:46px;height:26px;flex-shrink:0"><input type="checkbox" ${on?'checked':''} style="opacity:0;width:0;height:0" onchange="toast('Preference updated','🔔')"><span style="position:absolute;inset:0;border-radius:99px;background:${on?'var(--gold)':'var(--line)'};transition:.2s;cursor:pointer" onclick="this.style.background=this.style.background.includes('gold')||this.style.background.includes('198')?'var(--line)':'var(--gold)'"></span></label></div>`).join('')}
+    </div>
+    <div class="panel" style="border-color:var(--crit-bg)"><h3 class="mb2" style="color:var(--crit)">Danger zone</h3>
+      <div class="flex between" style="flex-wrap:wrap;gap:10px"><div><b style="font-size:.94rem">Close account</b><div class="tiny">Active entries are refunded; history is retained for audit as required by regulation.</div></div>
+      <button class="btn btn-ghost btn-sm" style="color:var(--crit);border-color:var(--crit-bg)" onclick="toast('Account closure requires support confirmation (simulated)','🛑')">Request closure</button></div></div>
+  `);
+};
+
+/* ================= SELLER DASHBOARD ================= */
+const SELLER_LISTINGS=[
+  {p:PROPS[10],status:'Active',views:48211,conv:3.1,revenue:PROPS[10].sold*PROPS[10].ticket,daily:[38,52,61,44,70,86,92,81,96,104,88,112,126,109]},
+  {p:PROPS[22],status:'Active',views:35624,conv:2.6,revenue:PROPS[22].sold*PROPS[22].ticket,daily:[22,31,28,40,36,52,49,58,54,66,61,72,69,80]},
+  {p:{id:98,title:'Lakeview Bungalow (draft)',city:'Madison',country:'United States',type:'Single-Family Home',scene:'suburb',value:640000,ticket:20,max:35000,sold:0,draw:'2027-05-01',beds:3,baths:2,sqft:1900,entrants:0},status:'Draft',views:0,conv:0,revenue:0,daily:[0,0,0,0,0,0,0,0,0,0,0,0,0,0]}
+];
+const GEO=[['United States',34],['United Kingdom',14],['Canada',11],['Germany',9],['Australia',8],['UAE',7],['Singapore',5],['Other',12]];
+function sparkline(data,w=340,h=72){
+  const max=Math.max(...data,1),step=w/(data.length-1);
+  const pts=data.map((v,i)=>[i*step,h-8-(v/max)*(h-20)]);
+  const line=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  const area=line+` L ${w} ${h} L 0 ${h} Z`;
+  const last=pts[pts.length-1];
+  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:${h}px;overflow:visible">
+    <path d="${area}" fill="var(--chart-1-soft)" opacity=".35"/>
+    <path d="${line}" fill="none" stroke="var(--chart-1)" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="${last[0]}" cy="${last[1]}" r="4" fill="var(--chart-1)" stroke="#fff" stroke-width="2"/>
+    <text x="${last[0]-6}" y="${last[1]-10}" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)">${data[data.length-1]} today</text>
+  </svg>`;
+}
+PAGES.seller=()=>{
+  requireUser();
+  const act=SELLER_LISTINGS.filter(l=>l.status==='Active');
+  const rev=act.reduce((a,l)=>a+l.revenue,0);
+  const views=act.reduce((a,l)=>a+l.views,0);
+  return dashShell('seller',`
+    <div class="flex between" style="flex-wrap:wrap;gap:12px"><div><span class="eyebrow">Seller dashboard</span><h1 class="h-md">Your campaigns</h1></div>
+      <a class="btn btn-gold btn-sm" href="#/sell-wizard">＋ List a property</a></div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="k">Gross ticket revenue</div><div class="v">${money(rev)}</div><div class="d up">▲ 12.4% vs last week</div></div>
+      <div class="kpi"><div class="k">Projected net proceeds</div><div class="v">${money(rev*.91)}</div><div class="d">after 8% platform fee + ~1% escrow</div></div>
+      <div class="kpi"><div class="k">Listing views (30d)</div><div class="v">${num(views)}</div><div class="d up">▲ 8.9%</div></div>
+      <div class="kpi"><div class="k">View → entry conversion</div><div class="v">2.9%</div><div class="d">platform median 2.2%</div></div>
+    </div>
+    ${SELLER_LISTINGS.map((l,li)=>{const p=l.p;const pct=Math.round(p.sold/p.max*100);return `
+    <div class="panel"><div class="flex between" style="flex-wrap:wrap;gap:12px">
+      <div class="flex" style="gap:16px"><div style="width:110px;border-radius:10px;overflow:hidden;flex-shrink:0">${art(p,'dusk',220,140)}</div>
+        <div><b class="serif" style="font-size:1.1rem">${esc(p.title)}</b>
+          <div class="tiny">${esc(p.city)}, ${esc(p.country)} · target ${money(p.value)} · draws ${fmtDate(p.draw)}</div>
+          <div class="mt1">${l.status==='Active'?'<span class="pill pill-good">Active</span>':'<span class="pill pill-warn">Draft</span>'}
+          <span class="tiny" style="margin-left:8px">${num(p.sold)} / ${num(p.max)} entries sold (${pct}%)</span></div></div></div>
+      <div class="flex">${l.status==='Active'?`<button class="btn btn-ghost btn-sm" onclick="go('property/${p.id}')">View listing</button><button class="btn btn-navy btn-sm" onclick="toast('Campaign boost queued — featured placement for 48h (simulated)','🚀')">Boost</button>`:`<button class="btn btn-gold btn-sm" onclick="go('sell-wizard')">Continue setup</button>`}</div></div>
+      ${l.status==='Active'?`
+      <div class="grid mt3" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px">
+        <div><div class="tiny" style="letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px">Daily entries — last 14 days</div>${sparkline(l.daily)}</div>
+        <div><div class="tiny" style="letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px">Sales progress</div>
+          <div class="progress" style="height:12px"><i style="width:0" data-w="${pct}%"></i></div>
+          <div class="flex between mt1 tiny"><span>${money(l.revenue)} raised</span><span>${money(p.max*p.ticket)} at sellout</span></div>
+          <div class="mt2 tiny">Projected sellout: <b>${pct>70?'ahead of schedule':'on pace'}</b> · Revenue run-rate ${money(l.daily[13]*p.ticket)}/day</div></div>
+        <div><div class="tiny" style="letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px">Geographic interest</div>
+          <div class="bar-list">${GEO.slice(0,5).map(([c,v])=>`<div class="bl-row" style="grid-template-columns:100px 1fr 44px;padding:3px 0"><span style="font-size:.8rem">${c}</span><div class="bl-bar" style="height:8px"><i style="width:0" data-w="${v*2.4}%"></i></div><span class="bl-val" style="font-size:.8rem">${v}%</span></div>`).join('')}</div></div>
+      </div>`:''}
+    </div>`}).join('')}
+    <div class="panel"><h3 class="mb2">📣 Marketing reach this month</h3>
+      <div class="kpi-row">
+        ${[['Email features','1.2M','subscribers reached'],['Social impressions','4.8M','across platform channels'],['Press placements','6','incl. two national outlets'],['Open-house streams','3','live virtual events held']].map(([k,v,d])=>`<div class="kpi" style="box-shadow:none;background:var(--cream)"><div class="k">${k}</div><div class="v" style="font-size:1.4rem">${v}</div><div class="d">${d}</div></div>`).join('')}
+      </div></div>
+  `);
+};
+PAGES.listings=()=>{
+  requireUser();
+  return dashShell('listings',`
+    <div class="flex between" style="flex-wrap:wrap;gap:12px"><div><span class="eyebrow">Property management</span><h1 class="h-md">My listings</h1></div>
+    <a class="btn btn-gold btn-sm" href="#/sell-wizard">＋ New listing</a></div>
+    <div class="panel"><div style="overflow-x:auto"><table class="table">
+      <thead><tr><th>Property</th><th>Status</th><th>Entries sold</th><th>Revenue</th><th>Drawing</th><th>Actions</th></tr></thead><tbody>
+      ${SELLER_LISTINGS.map(l=>{const p=l.p;const pct=Math.round(p.sold/p.max*100);return `<tr>
+        <td><b>${esc(p.title)}</b><div class="tiny">${esc(p.city)}, ${esc(p.country)}</div></td>
+        <td>${l.status==='Active'?'<span class="pill pill-good">Active</span>':'<span class="pill pill-warn">Draft</span>'}</td>
+        <td style="min-width:150px"><div class="progress" style="height:8px"><i style="width:0" data-w="${pct}%"></i></div><div class="tiny mt1">${num(p.sold)} / ${num(p.max)} (${pct}%)</div></td>
+        <td class="tabular"><b>${money(l.revenue)}</b></td><td>${fmtDate(p.draw)}</td>
+        <td><div class="flex" style="gap:6px">
+          <button class="btn btn-ghost btn-sm" onclick="toast('Editing opens the listing wizard pre-filled (simulated)','✏️')">Edit</button>
+          <button class="btn btn-ghost btn-sm" onclick="toast('Pause requires 24h notice to entrants per drawing rules (simulated)','⏸')">Pause</button></div></td></tr>`}).join('')}
+      </tbody></table></div></div>
+  `);
+};
+
+/* ================= REFERRAL ================= */
+PAGES.referral=()=>{
+  requireUser();
+  return dashShell('referral',`
+    <span class="eyebrow">Grow together</span><h1 class="h-md">Referral & rewards</h1>
+    <div class="panel" style="background:linear-gradient(120deg,var(--navy-900),var(--navy-700));color:#fff">
+      <div class="flex between" style="flex-wrap:wrap;gap:16px">
+        <div><h3 style="color:#fff">Give 2 entries, get 2 entries</h3><p style="color:rgba(255,255,255,.7);font-size:.92rem;margin-top:6px">Friends who join with your code get 2 free entries on their first drawing — and so do you.</p></div>
+        <div class="flex" style="background:rgba(255,255,255,.08);border:1px dashed rgba(224,190,126,.5);border-radius:12px;padding:12px 20px">
+          <b style="font-family:monospace;font-size:1.15rem;color:var(--gold-bright)">${state.user.refCode}</b>
+          <button class="btn btn-gold btn-sm" onclick="toast('Referral link copied (simulated)','🔗')">Copy link</button></div></div>
+      <div class="flex mt2" style="gap:8px;flex-wrap:wrap">${['Share on 𝕏','WhatsApp','Email','Messenger'].map(s=>`<button class="chip" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2);color:#fff" onclick="toast('${s} share sheet would open here','↗')">${s}</button>`).join('')}</div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="k">Friends joined</div><div class="v">2</div><div class="d up">+2 this month</div></div>
+      <div class="kpi"><div class="k">Bonus entries earned</div><div class="v">4</div><div class="d">auto-applied at checkout</div></div>
+      <div class="kpi"><div class="k">Current tier</div><div class="v">Gold ★</div><div class="d">1.5× referral multiplier</div></div>
+    </div>
+    <div class="panel"><h3 class="mb2">Reward tiers</h3>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+        ${[['Silver','0–4 referrals','1× bonus entries · standard support',false],['Gold','5–14 referrals','1.5× bonuses · early access to listings',true],['Platinum','15–39 referrals','2× bonuses · concierge line · event invites',false],['Obsidian','40+ referrals','3× bonuses · private previews · annual retreat',false]].map(([t,r,d,hot])=>`
+        <div class="tier-card ${hot?'hot':''}">${hot?'<span class="tag tag-gold" style="position:absolute;top:-11px;left:50%;transform:translateX(-50%)">You are here</span>':''}
+          <div class="serif" style="font-size:1.3rem">${t}</div><div class="tiny gold" style="font-weight:700;margin:4px 0">${r}</div><p class="tiny">${d}</p></div>`).join('')}
+      </div></div>
+  `);
+};
+
+/* ================= SELL (marketing) ================= */
+PAGES.sell=()=>`
+  <div class="hero" style="min-height:64vh">
+    <div class="hero-art">${art(PROPS[1],'dusk',1600,800)}</div><div class="hero-veil"></div>
+    <div class="wrap" style="width:100%"><div class="hero-inner" style="padding:90px 0">
+      <span class="eyebrow" style="color:var(--gold-bright)">For homeowners</span>
+      <h1 class="h-xl" style="font-size:clamp(2.2rem,4.6vw,3.6rem)">Sell to a community.<br><em>Net more than a sale.</em></h1>
+      <p class="lede">No showings, no chains, no price cuts. List your property, sell entries at scale, and typically net 3–9% above appraisal — in about 90 days.</p>
+      <div class="flex mt3"><a class="btn btn-gold btn-lg" href="#/sell-wizard">Start your listing →</a><button class="btn btn-ghost-light btn-lg" onclick="proceedsCalc()">Estimate proceeds</button></div>
+    </div></div></div>
+  <section><div class="wrap">
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+      ${[['⚡','90-day average campaign','From listing to drawing — no open houses, no buyer financing risk.'],['📈','103–109% of appraisal','Median seller proceeds after our flat 8% fee. Demand pricing works in your favor.'],['🛡','Escrow the whole way','Your deed and all entry funds sit with a licensed trustee until the drawing completes.'],['🌍','Millions of members','Your home is marketed to a global audience across 34 countries.']].map(([i,t,d])=>`<div class="trust-card reveal"><div class="trust-icon">${i}</div><b>${t}</b><p class="muted mt1" style="font-size:.9rem">${d}</p></div>`).join('')}
+    </div>
+    <div class="panel mt4" style="padding:40px">
+      <div class="sec-head"><span class="eyebrow">Six steps</span><h2 class="h-md">From front door to fully funded</h2></div>
+      <div class="steps-bar">${['Property details','Photos & media','Valuation','Ticket pricing','Drawing rules','Publish'].map((s,i)=>`<div class="step-node ${i===0?'cur':''}" data-n="${i+1}">${s}</div>`).join('')}</div>
+      <div class="center"><a class="btn btn-navy" href="#/sell-wizard">Walk through the wizard →</a></div>
+    </div>
+  </div></section>`;
+function proceedsCalc(){
+  openModal(`<div class="modal-head"><h3>💰 Proceeds estimator</h3><button class="x-btn" onclick="closeModal()">✕</button></div>
+  <div class="modal-body">
+    <div class="fld mb2"><label>Estimated property value</label><input class="input" id="pcVal" type="number" value="850000" oninput="pcCalc()"></div>
+    <div class="fld mb2"><label>Demand factor — <span class="range-out" id="pcDF">1.06×</span></label>
+      <input type="range" min="100" max="115" value="106" oninput="$('#pcDF').textContent=(this.value/100).toFixed(2)+'×';pcCalc()" id="pcDemand">
+      <div class="tiny">How far above valuation ticket sales are priced (platform median 1.06×)</div></div>
+    <div id="pcOut" style="background:var(--cream);border-radius:12px;padding:18px 22px"></div>
+  </div>`);
+  pcCalc();
+}
+function pcCalc(){
+  const v=+($('#pcVal')?.value||850000),df=(+($('#pcDemand')?.value||106))/100;
+  const gross=v*df,fee=gross*.08,escrow=gross*.01,net=gross-fee-escrow;
+  $('#pcOut').innerHTML=[['Gross ticket sales at sellout',money(gross)],['Platform fee (8%)','−'+money(fee)],['Escrow & legal (~1%)','−'+money(escrow)],['<b>Your estimated net</b>','<b>'+money(net)+'</b>'],['vs. traditional sale (−6% agent fees)','+'+money(net-v*.94)+' more']]
+    .map(([k,val],i)=>`<div class="flex between" style="padding:6px 0;${i===3?'border-top:1px dashed var(--line);':''}"><span class="muted" style="font-size:.9rem">${k}</span><span class="tabular">${val}</span></div>`).join('');
+}
+
+/* ================= SELL WIZARD ================= */
+const wiz={step:0,data:{type:'Single-Family Home',city:'',country:'United States',beds:3,baths:2,sqft:2200,value:850000,ticket:35,photos:0,rule:'refund',duration:120,title:''}};
+PAGES['sell-wizard']=()=>{
+  requireUser();
+  return `<section style="padding-top:44px"><div class="wrap">
+    <div class="center mb3"><span class="eyebrow" style="justify-content:center">List a property</span><h1 class="h-md">Create your drawing campaign</h1></div>
+    <div class="steps-bar" style="max-width:820px;margin:0 auto 30px">${['Details','Photos','Valuation','Pricing','Rules','Publish'].map((s,i)=>`<div class="step-node ${i<wiz.step?'done':i===wiz.step?'cur':''}" data-n="${i+1}">${s}</div>`).join('')}</div>
+    <div class="wizard-card" id="wizBody">${wizStep()}</div>
+  </div></section>`;
+};
+function wizStep(){
+  const d=wiz.data;
+  const nav=(canBack=true,nextLabel='Continue →')=>`<div class="flex between mt3" style="border-top:1px solid var(--line-2);padding-top:20px">
+    ${canBack?`<button class="btn btn-ghost" onclick="wizGo(-1)">← Back</button>`:'<span></span>'}
+    <button class="btn btn-gold" onclick="wizGo(1)">${nextLabel}</button></div>`;
+  switch(wiz.step){
+    case 0:return `<h3 class="mb2">Step 1 — Property details</h3>
+      <div class="form-grid">
+        <div class="fld full"><label>Listing title</label><input class="input" placeholder="e.g. Sunlit Craftsman near the park" value="${esc(d.title)}" oninput="wiz.data.title=this.value"></div>
+        <div class="fld"><label>Property type</label><select onchange="wiz.data.type=this.value">${['Single-Family Home','Condominium','Apartment','Luxury Villa','Beach House','Mountain Home','Townhouse','Farm','Vacation Home'].map(t=>`<option ${d.type===t?'selected':''}>${t}</option>`).join('')}</select></div>
+        <div class="fld"><label>Country</label><select onchange="wiz.data.country=this.value">${['United States','United Kingdom','Canada','Australia','France','Italy','Spain','Portugal','UAE','Japan'].map(c=>`<option ${d.country===c?'selected':''}>${c}</option>`).join('')}</select></div>
+        <div class="fld"><label>City</label><input class="input" placeholder="Austin" value="${esc(d.city)}" oninput="wiz.data.city=this.value"></div>
+        <div class="fld"><label>Interior size (sqft)</label><input class="input" type="number" value="${d.sqft}" oninput="wiz.data.sqft=+this.value"></div>
+        <div class="fld"><label>Bedrooms</label><select onchange="wiz.data.beds=+this.value">${[1,2,3,4,5,6,7].map(b=>`<option ${d.beds===b?'selected':''}>${b}</option>`).join('')}</select></div>
+        <div class="fld"><label>Bathrooms</label><select onchange="wiz.data.baths=+this.value">${[1,1.5,2,2.5,3,4,5,6].map(b=>`<option ${d.baths===b?'selected':''}>${b}</option>`).join('')}</select></div>
+      </div>${nav(false)}`;
+    case 1:return `<h3 class="mb2">Step 2 — Photos & media</h3>
+      <div class="upload-zone" onclick="wizAddPhotos()"><div style="font-size:2rem">📸</div><b>Click to simulate uploading photos</b><p class="tiny mt1">Production supports 40+ photos, video walkthroughs, drone reels & Matterport tours. Pro shoots are free for campaigns over $500k.</p></div>
+      <div class="upload-thumbs" id="wizThumbs">${[...Array(d.photos)].map((_,i)=>`<div class="u-th">${art({id:200+i,title:'up',type:d.type,scene:['suburb','beach','mountain','city'][i%4],sqft:d.sqft},['dusk','day','night','aerial'][i%4],220,165)}</div>`).join('')}</div>
+      ${d.photos>0?`<p class="tiny mt2">✅ ${d.photos} photos staged · our media team color-grades every published set</p>`:''}
+      ${nav()}`;
+    case 2:{const low=Math.round(d.value*.94),high=Math.round(d.value*1.05);
+      return `<h3 class="mb2">Step 3 — Valuation</h3>
+      <div class="fld mb2"><label>Your target valuation (USD)</label><input class="input" type="number" value="${d.value}" oninput="wiz.data.value=+this.value||0;wizVal()"></div>
+      <div style="background:var(--cream);border-radius:12px;padding:20px" id="wizValBox">
+        <b>🏷 Automated comparable analysis (simulated)</b>
+        <div class="flex between mt2" style="font-size:.9rem"><span class="muted">Model estimate range</span><b class="tabular">${money(low)} – ${money(high)}</b></div>
+        <div class="flex between" style="font-size:.9rem"><span class="muted">Comparable sales used</span><b>14 within 1.5 mi / 12 mo</b></div>
+        <div class="flex between" style="font-size:.9rem"><span class="muted">Confidence</span><span class="pill pill-good">High (±5%)</span></div>
+        <p class="tiny mt2">Before publishing, a licensed appraiser confirms the valuation. Campaigns can't launch above 110% of the certified appraisal.</p></div>
+      ${nav()}`;}
+    case 3:{const tix=Math.ceil(d.value*1.06/d.ticket);
+      return `<h3 class="mb2">Step 4 — Ticket pricing</h3>
+      <div class="form-grid">
+        <div class="fld"><label>Price per entry — <span class="range-out">${money(d.ticket)}</span></label>
+          <input type="range" min="10" max="200" step="5" value="${d.ticket}" oninput="wiz.data.ticket=+this.value;$('#wizBody').innerHTML=wizStep()">
+          <div class="tiny">Lower prices sell faster; higher prices need fewer buyers.</div></div>
+        <div class="fld"><label>Campaign duration — <span class="range-out">${d.duration} days</span></label>
+          <input type="range" min="30" max="240" step="15" value="${d.duration}" oninput="wiz.data.duration=+this.value;$('#wizBody').innerHTML=wizStep()"></div>
+      </div>
+      <div style="background:var(--navy-950);color:#fff;border-radius:14px;padding:22px 26px" class="mt2">
+        ${[['Total entries at 1.06× demand pricing',num(tix)],['Gross at sellout',money(tix*d.ticket)],['Platform fee (8%)','−'+money(tix*d.ticket*.08)],['Escrow & legal (~1%)','−'+money(tix*d.ticket*.01)],['<b style="color:var(--gold-bright)">Estimated net proceeds</b>','<b style="color:var(--gold-bright)">'+money(tix*d.ticket*.91)+'</b>']].map(([k,v],i)=>`<div class="flex between" style="padding:5px 0;font-size:.92rem;${i===4?'border-top:1px dashed rgba(255,255,255,.2);margin-top:6px;padding-top:12px':''}"><span style="color:rgba(255,255,255,.65)">${k}</span><span class="tabular">${v}</span></div>`).join('')}
+        <div class="tiny mt2" style="color:rgba(255,255,255,.5)">Marketing reach estimate: ${num(Math.round(tix*38))} qualified impressions · sellout pace model: ${Math.round(d.duration*.7)}–${d.duration} days</div>
+      </div>${nav()}`;}
+    case 4:return `<h3 class="mb2">Step 5 — Drawing rules</h3>
+      <p class="muted mb2" style="font-size:.92rem">What happens if the campaign doesn't sell out by day ${wiz.data.duration}? Entrants see this rule before they buy.</p>
+      ${[['refund','Full refund','All entries refunded automatically; your listing closes with no fee. Most trusted by buyers.','🛡'],['extend','Extend once','Campaign extends up to 60 extra days, once. Balanced option.','⏳'],['draw','Draw anyway','Drawing proceeds among sold entries; you keep proceeds minus fees. Fastest liquidity.','⚡']].map(([v,t,dd,ic])=>`
+      <label class="flex" style="gap:14px;padding:16px;border:1.5px solid ${d.rule===v?'var(--gold)':'var(--line)'};border-radius:13px;margin-bottom:10px;cursor:pointer;background:${d.rule===v?'var(--gold-tint)':'#fff'}" onclick="wiz.data.rule='${v}';$('#wizBody').innerHTML=wizStep()">
+        <span style="font-size:1.4rem">${ic}</span><div><b>${t}</b> ${d.rule===v?'<span class="pill pill-good" style="margin-left:6px">Selected</span>':''}<div class="tiny">${dd}</div></div></label>`).join('')}
+      ${nav()}`;
+    case 5:{const tix=Math.ceil(d.value*1.06/d.ticket);
+      return `<h3 class="mb2">Step 6 — Review & publish</h3>
+      <div style="border:1px solid var(--line);border-radius:14px;overflow:hidden" class="mb2">
+        <div style="aspect-ratio:16/7">${art({id:201,title:d.title||'Your property',type:d.type,scene:'suburb',sqft:d.sqft},'dusk',900,394)}</div>
+        <div style="padding:18px 22px"><b class="serif" style="font-size:1.15rem">${esc(d.title||'Your '+d.type)}</b>
+        <div class="tiny">${esc(d.city||'Your city')}, ${esc(d.country)} · ${d.beds} bd / ${d.baths} ba / ${num(d.sqft)} sqft</div></div></div>
+      <div class="spec-grid">
+        ${[['Target valuation',money(d.value)],['Entry price',money(d.ticket)],['Total entries',num(tix)],['Duration',d.duration+' days'],['Unsold rule',{refund:'Full refund',extend:'Extend once',draw:'Draw anyway'}[d.rule]],['Est. net proceeds',money(tix*d.ticket*.91)]].map(([k,v])=>`<div class="spec"><div class="v" style="font-size:1rem">${v}</div><div class="k">${k}</div></div>`).join('')}
+      </div>
+      <p class="tiny mt2">Publishing sends your listing to appraisal & title review (~10 business days) before going live. Simulated in this prototype.</p>
+      ${nav(true,'Publish listing 🚀')}`;}
+  }
+}
+function wizAddPhotos(){wiz.data.photos=Math.min(8,wiz.data.photos+4);$('#wizBody').innerHTML=wizStep();toast('4 photos uploaded (simulated)','📸')}
+function wizVal(){}
+function wizGo(dir){
+  if(wiz.step===5&&dir===1){
+    confetti(80);
+    openModal(`<div class="modal-head"><h3>🎉 Listing submitted!</h3><button class="x-btn" onclick="closeModal()">✕</button></div>
+    <div class="modal-body center"><div style="font-size:2.6rem">🏠✨</div>
+      <p class="mt2">Your campaign for <b>${esc(wiz.data.title||'your '+wiz.data.type)}</b> is queued for appraisal & title review.</p>
+      <div class="mt2" style="background:var(--cream);border-radius:12px;padding:14px;text-align:left;font-size:.88rem">
+        <div class="flex between"><span class="muted">Reference</span><b>LST-${Math.floor(Math.random()*9000+1000)}</b></div>
+        <div class="flex between"><span class="muted">Review ETA</span><b>10 business days</b></div>
+        <div class="flex between"><span class="muted">Assigned reviewer</span><b>Meridian Trust · Title team 4</b></div></div>
+      <button class="btn btn-navy mt3" onclick="closeModal();go('seller')">Track it in Seller Dashboard →</button></div>`);
+    wiz.step=0;return;
+  }
+  wiz.step=Math.max(0,Math.min(5,wiz.step+dir));
+  render();
+}
+
+/* ================= LIVE DRAWING CENTER ================= */
+PAGES.draw=(idStr)=>{
+  const p=PROPS[+idStr]||PROPS[7];
+  const done=state.drawnWinners[p.id];
+  return `<section style="padding-top:40px"><div class="wrap">
+    <div class="tiny mb2"><a href="#/property/${p.id}" style="color:var(--gold-deep);font-weight:600">← Back to listing</a></div>
+    <div class="draw-stage">
+      <span class="eyebrow" style="color:var(--gold-bright);justify-content:center"><span class="tag tag-live" style="position:static">LIVE</span> Drawing center · DRW-${2600+p.id}</span>
+      <h1 class="h-lg" style="color:#fff;margin:16px 0 4px">${esc(p.title)}</h1>
+      <p style="color:rgba(255,255,255,.65)">${money(p.value)} · ${num(p.sold)} entries from ${num(p.entrants)} entrants · draws ${fmtDate(p.draw)}</p>
+      <div class="mt3" style="font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)">Official drawing in</div>
+      ${countdownHTML(p.draw,'draw')}
+      <div class="draw-reel mt3" id="drawReel">${done?done.ticket:'· · · · · · · ·'}</div>
+      <div id="drawStatus" style="min-height:26px;color:rgba(255,255,255,.7);font-size:.9rem">${done?`🎉 Winner: <b style="color:var(--gold-bright)">${done.name}</b> — verified & published`:'Waiting for draw · you can run a full simulation now'}</div>
+      <div class="pool-viz" id="poolViz">${[...Array(220)].map((_,i)=>`<i class="${i<Math.round(220*p.sold/p.max)?'lit':''}"></i>`).join('')}</div>
+      <div class="tiny mt1" style="color:rgba(255,255,255,.45)">Each square ≈ ${num(Math.round(p.max/220))} sealed entries · gold = sold</div>
+      <div class="flex mt3" style="justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-gold btn-lg" id="runDrawBtn" onclick="runDraw(${p.id})" ${done?'disabled':''}>${done?'Drawing complete ✓':'▶ Run simulated drawing'}</button>
+        <button class="btn btn-ghost-light" onclick="verifyDraw('DRW-${2600+p.id}','${done?done.ticket:'(pending)'}')" ${done?'':'disabled'}>🔐 Verify result</button>
+      </div>
+      <div class="audit-strip">
+        <span>👁 ${num(3400+((p.id*97)%900))} watching</span><span>🏛 Auditor: Halloran & Reeve LLP</span><span>🔒 Seed committed: sha256:${(p.id*2654435761%16**6).toString(16).padStart(6,'0')}…</span><span>🏦 Escrow: Meridian Trust</span>
+      </div>
+    </div>
+    <div class="grid mt3" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+      <div class="panel"><h3>How this drawing works</h3>
+        <div class="mt2" style="display:grid;gap:12px;font-size:.9rem">
+          ${[['1','Before entries opened, we published a SHA-256 hash committing to a secret seed.'],['2','Every ticket ID is written to an append-only public manifest as it sells.'],['3','At draw time the seed is revealed; randomness = seed + manifest hash.'],['4','The winning index is derived deterministically — anyone can re-compute it.'],['5','The auditor certifies the result before the winner is announced.']].map(([n,t])=>`<div class="flex" style="align-items:flex-start"><span style="width:24px;height:24px;border-radius:50%;background:var(--gold-tint);display:grid;place-items:center;font-size:.72rem;font-weight:800;flex-shrink:0">${n}</span><span class="muted">${t}</span></div>`).join('')}
+        </div></div>
+      <div class="panel"><h3>Recent drawings</h3>
+        ${WINNERS.slice(0,4).map(w=>`<div class="flex between" style="padding:11px 0;border-bottom:1px solid var(--line-2)"><div><b style="font-size:.9rem">${esc(w.won)}</b><div class="tiny">${w.date} · won by ${esc(w.name)}</div></div><span class="pill pill-good">Verified</span></div>`).join('')}
+        <a class="btn btn-ghost btn-sm mt2" href="#/transparency">Full public record →</a></div>
+      <div class="panel"><h3>⚡ Entry activity</h3><div class="feed" id="drawFeed"></div></div>
+    </div>
+  </div></section>`;
+};
+PAGES._after.draw=(idStr)=>{
+  const feed=$('#drawFeed');if(!feed)return;
+  const push=()=>{if(!document.body.contains(feed))return clearInterval(state.feedTimer);
+    const ev=feedEvent(state.feedIdx++);
+    feed.insertAdjacentHTML('afterbegin',`<div class="feed-item"><div class="feed-ico">${ev.icon}</div><div style="font-size:.85rem">${ev.text}<div class="tiny">${ev.ago}</div></div></div>`);
+    while(feed.children.length>4)feed.lastElementChild.remove();};
+  push();push();state.feedTimer=setInterval(push,3800);
+};
+function runDraw(pid){
+  const p=PROPS[pid];
+  const btn=$('#runDrawBtn'),reel=$('#drawReel'),status=$('#drawStatus');
+  btn.disabled=true;reel.classList.add('spinning');
+  const r=rng(pid*7817+42);
+  const finalTicket=ticketId(r);
+  const winnerNames=['Priya S. — Toronto, Canada','Marcus T. — Leeds, UK','Aiko N. — Osaka, Japan','Elena R. — Madrid, Spain','Jack W. — Denver, USA','Grace L. — Auckland, NZ'];
+  const winner=winnerNames[pid%winnerNames.length];
+  const phases=['Sealing entry pool…','Revealing committed seed…','Deriving randomness (seed ⊕ manifest hash)…','Selecting winning index…','Auditor verifying result…'];
+  phases.forEach((ph,i)=>setTimeout(()=>{if($('#drawStatus'))$('#drawStatus').textContent='⚙ '+ph},i*1100));
+  let ticks=0;
+  const spin=setInterval(()=>{
+    if(!document.body.contains(reel)){clearInterval(spin);return}
+    reel.textContent=ticketId(rng(ticks*911+pid));
+    // pool flicker
+    const squares=$$('#poolViz i.lit');
+    if(squares.length){squares[Math.floor(Math.random()*squares.length)].style.opacity=Math.random()*.5+.5}
+    ticks++;
+  },90);
+  setTimeout(()=>{
+    clearInterval(spin);
+    if(!document.body.contains(reel))return;
+    reel.classList.remove('spinning');
+    reel.textContent=finalTicket;
+    const squares=$$('#poolViz i.lit');
+    if(squares.length)squares[Math.floor(squares.length*.62)].classList.add('win');
+    status.innerHTML=`🎉 Winning ticket confirmed — held by <b style="color:var(--gold-bright)">${winner}</b>`;
+    state.drawnWinners[pid]={ticket:finalTicket,name:winner};
+    btn.textContent='Drawing complete ✓';
+    $$('.draw-stage .btn-ghost-light').forEach(b=>b.disabled=false);
+    confetti(120);
+    toast('Drawing complete — result published to the audit log','🎉');
+    state.notifications.unshift({icon:'🎉',text:`Drawing DRW-${2600+pid} complete: ${finalTicket} wins ${p.title}.`,time:'now',unread:true});
+    renderChrome();
+  },phases.length*1100+800);
+}
+
+/* ================= COMPARE ================= */
+PAGES.compare=()=>{
+  const ids=[...state.compare];
+  if(ids.length<2)return `<section><div class="wrap"><div class="panel empty-state"><div class="es-ico">⚖️</div><b>Pick 2–3 properties to compare.</b><p class="mt1">Use the ⇄ button on any listing card.</p><a class="btn btn-gold mt2" href="#/browse">Browse properties</a></div></div></section>`;
+  const ps=ids.map(id=>PROPS[id]);
+  const rows=[['Estimated value',p=>money(p.value)],['Ticket price',p=>money(p.ticket)],['Total tickets',p=>num(p.max)],['Tickets remaining',p=>num(p.max-p.sold)],['% sold',p=>Math.round(p.sold/p.max*100)+'%'],['Odds per ticket',p=>'1 in '+num(p.max)],['Value per $1 entered',p=>money(p.value/p.ticket,0)],['Drawing date',p=>fmtDate(p.draw)],['Bedrooms',p=>p.beds],['Bathrooms',p=>p.baths],['Interior',p=>num(p.sqft)+' sqft'],['Type',p=>p.type],['Location',p=>p.city+', '+p.country],['Entrants',p=>num(p.entrants)]];
+  return `<section style="padding-top:44px"><div class="wrap">
+    <span class="eyebrow">Comparison</span><h1 class="h-md mb3">Compare drawings</h1>
+    <div class="panel" style="overflow-x:auto;padding:0"><table class="table" style="min-width:680px">
+      <thead><tr><th style="width:180px"></th>${ps.map(p=>`<th><div style="border-radius:10px;overflow:hidden;margin-bottom:8px;max-width:230px">${art(p,'dusk',300,180)}</div><b style="font-size:.95rem;color:var(--ink)">${esc(p.title)}</b></th>`).join('')}</tr></thead>
+      <tbody>
+        ${rows.map(([label,fn])=>`<tr><td style="font-weight:600;color:var(--ink-2)">${label}</td>${ps.map(p=>`<td>${fn(p)}</td>`).join('')}</tr>`).join('')}
+        <tr><td></td>${ps.map(p=>`<td><button class="btn btn-navy btn-sm" onclick="go('property/${p.id}')">View drawing →</button></td>`).join('')}</tr>
+      </tbody></table></div>
+  </div></section>`;
+};
+
+/* ================= BOOT ================= */
+render();
+</script>
+</body>
+</html>
