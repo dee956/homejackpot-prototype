@@ -9,3 +9,6 @@ Live demo: https://dee956.github.io/homejackpot-prototype/
 > Everything ships in a single self-contained `index.html` - no build step, no backend. Public pages (browse, property detail, winners, transparency, FAQ), a full user portal (buyer & seller dashboards, wallet, ticket history, listing wizard), an animated ticket purchase flow, and a live drawing center with verifiable-draw simulation. 26 mock properties across 15 countries with procedurally generated SVG photography.
 >
 > Rebrand by editing the CSS variables in `:root` and the `BRAND` object at the top of the script.
+
+
+Deployed via GitHub Pages.
